@@ -486,8 +486,10 @@ def main():
         }
         write_json(os.path.join(DIST_DIR, "status.json"), status)
 
-    log("[4/4] 完成：点播 %d 条 / 直播 %d 条 / 耗时 %ds"
-        % (len(sources), len(lives), status["summary"]["duration_sec"]))
+    log("[4/4] 完成：点播 %d 条 / 直播 %d 条 / 耗时 %ds%s"
+        % (len(sources), len(lives),
+           int((now_cst() - started).total_seconds()),
+           "（无变化）" if unchanged else ""))
     return 0
 
 
