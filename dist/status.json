@@ -1,12 +1,21 @@
 {
-  "checked_at": "2026-12-02T11:13:59+08:00",
+  "checked_at": "2026-12-02T11:15:26+08:00",
   "vod": [
+    {
+      "name": "极速秒播",
+      "url": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 70,
+      "http": 200,
+      "reason": ""
+    },
     {
       "name": "金鹰秒播",
       "url": "https://jyzyapi.com/provide/vod",
       "origin": "Trimmy7 秒播仓",
       "ok": true,
-      "ms": 108,
+      "ms": 127,
       "http": 200,
       "reason": ""
     },
@@ -15,16 +24,7 @@
       "url": "http://ffzy5.tv/api.php/provide/vod/from/ffm3u8",
       "origin": "Trimmy7 秒播仓",
       "ok": true,
-      "ms": 176,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "极速秒播",
-      "url": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 187,
+      "ms": 149,
       "http": 200,
       "reason": ""
     },
@@ -33,7 +33,7 @@
       "url": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
       "origin": "Trimmy7 秒播仓",
       "ok": true,
-      "ms": 216,
+      "ms": 191,
       "http": 200,
       "reason": ""
     },
@@ -42,25 +42,7 @@
       "url": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
       "origin": "Trimmy7 秒播仓",
       "ok": true,
-      "ms": 245,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "索尼秒播",
-      "url": "https://suoniapi.com/api.php/provide/vod",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 322,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "百度秒播",
-      "url": "http://api.apibdzy.com/api.php/provide/vod",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 325,
+      "ms": 194,
       "http": 200,
       "reason": ""
     },
@@ -69,97 +51,16 @@
       "url": "http://360zyzz.com/api.php/provide/vod",
       "origin": "Trimmy7 秒播仓",
       "ok": true,
-      "ms": 326,
+      "ms": 217,
       "http": 200,
       "reason": ""
     },
     {
-      "name": "红牛秒播",
-      "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
+      "name": "索尼秒播",
+      "url": "https://suoniapi.com/api.php/provide/vod",
       "origin": "Trimmy7 秒播仓",
       "ok": true,
-      "ms": 338,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "快车秒播",
-      "url": "http://caiji.kuaichezy.org/api.php/provide/vod",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 351,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "火狐秒播",
-      "url": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 354,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "淘片秒播",
-      "url": "https://taopianapi.com/cjapi/mc10/vod/json.html",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 374,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "无尽秒播",
-      "url": "https://api.wujinapi.net/api.php/provide/vod",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 398,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "新浪秒播",
-      "url": "http://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 505,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "暴风秒播",
-      "url": "http://bfzy1.tv/api.php/provide/vod",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 510,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "U酷秒播",
-      "url": "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 552,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "优质秒播",
-      "url": "https://api.yyzy-tv.vip/inc/apijson.php",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 621,
-      "http": 200,
-      "reason": ""
-    },
-    {
-      "name": "速播秒播",
-      "url": "http://subocaiji.com/api.php/provide/vod/from/subm3u8",
-      "origin": "Trimmy7 秒播仓",
-      "ok": true,
-      "ms": 725,
+      "ms": 217,
       "http": 200,
       "reason": ""
     },
@@ -168,7 +69,106 @@
       "url": "http://sdzyapi.com/api.php/provide/vod",
       "origin": "Trimmy7 秒播仓",
       "ok": true,
-      "ms": 824,
+      "ms": 232,
+      "http": 200,
+      "reason": ""
+    },
+    {
+      "name": "红牛秒播",
+      "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 243,
+      "http": 200,
+      "reason": ""
+    },
+    {
+      "name": "无尽秒播",
+      "url": "https://api.wujinapi.net/api.php/provide/vod",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 245,
+      "http": 200,
+      "reason": ""
+    },
+    {
+      "name": "快车秒播",
+      "url": "http://caiji.kuaichezy.org/api.php/provide/vod",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 272,
+      "http": 200,
+      "reason": ""
+    },
+    {
+      "name": "百度秒播",
+      "url": "http://api.apibdzy.com/api.php/provide/vod",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 287,
+      "http": 200,
+      "reason": ""
+    },
+    {
+      "name": "U酷秒播",
+      "url": "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 294,
+      "http": 200,
+      "reason": ""
+    },
+    {
+      "name": "火狐秒播",
+      "url": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 296,
+      "http": 200,
+      "reason": ""
+    },
+    {
+      "name": "暴风秒播",
+      "url": "http://bfzy1.tv/api.php/provide/vod",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 369,
+      "http": 200,
+      "reason": ""
+    },
+    {
+      "name": "淘片秒播",
+      "url": "https://taopianapi.com/cjapi/mc10/vod/json.html",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 381,
+      "http": 200,
+      "reason": ""
+    },
+    {
+      "name": "新浪秒播",
+      "url": "http://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 492,
+      "http": 200,
+      "reason": ""
+    },
+    {
+      "name": "优质秒播",
+      "url": "https://api.yyzy-tv.vip/inc/apijson.php",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 571,
+      "http": 200,
+      "reason": ""
+    },
+    {
+      "name": "速播秒播",
+      "url": "http://subocaiji.com/api.php/provide/vod/from/subm3u8",
+      "origin": "Trimmy7 秒播仓",
+      "ok": true,
+      "ms": 687,
       "http": 200,
       "reason": ""
     },
@@ -177,7 +177,7 @@
       "url": "http://cj.lziapi.com/api.php/provide/vod/from/lzm3u8",
       "origin": "Trimmy7 秒播仓",
       "ok": true,
-      "ms": 832,
+      "ms": 1583,
       "http": 200,
       "reason": ""
     },
@@ -186,39 +186,19 @@
       "url": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8",
       "origin": "Trimmy7 秒播仓",
       "ok": true,
-      "ms": 1019,
+      "ms": 1656,
       "http": 200,
       "reason": ""
     }
   ],
   "live": [
     {
-      "name": "IPTV-API · 自动测速",
-      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
-      "published": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
-      "origin": "IPTV-API · 自动测速",
-      "ok": true,
-      "ms": 65,
-      "http": 200,
-      "reason": "m3u"
-    },
-    {
-      "name": "fanmingming · IPv6",
-      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
-      "published": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
-      "origin": "fanmingming · IPv6",
-      "ok": true,
-      "ms": 77,
-      "http": 200,
-      "reason": "m3u"
-    },
-    {
       "name": "IPTV-ORG · 中国",
       "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
       "published": "https://iptv-org.github.io/iptv/countries/cn.m3u",
       "origin": "IPTV-ORG · 中国",
       "ok": true,
-      "ms": 150,
+      "ms": 27,
       "http": 200,
       "reason": "m3u"
     },
@@ -228,7 +208,27 @@
       "published": "https://cdn.jsdelivr.net/gh/Trimmy7/tv-config@main/live_plus.m3u",
       "origin": "精选直播 · Trimmy7",
       "ok": true,
-      "ms": 602,
+      "ms": 48,
+      "http": 200,
+      "reason": "m3u"
+    },
+    {
+      "name": "fanmingming · IPv6",
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+      "published": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
+      "origin": "fanmingming · IPv6",
+      "ok": true,
+      "ms": 72,
+      "http": 200,
+      "reason": "m3u"
+    },
+    {
+      "name": "IPTV-API · 自动测速",
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+      "published": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
+      "origin": "IPTV-API · 自动测速",
+      "ok": true,
+      "ms": 491,
       "http": 200,
       "reason": "m3u"
     }
@@ -241,6 +241,6 @@
     "live_total": 4,
     "live_alive": 4,
     "live_published": 4,
-    "duration_sec": 1
+    "duration_sec": 2
   }
 }
