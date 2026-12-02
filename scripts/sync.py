@@ -23,6 +23,7 @@ import socket
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -196,6 +197,22 @@ def parse_plain(text):
 
 # ---------------------------------------------------------------- 测活
 
+def probe_search(url, keyword="庆余年"):
+    """用真实关键词搜一次，判断能否搜出带播放地址的条目。
+    注意：部分站点有 Cloudflare 人机校验，脚本侧会被拦，浏览器可过，
+    因此结果只作参考，不用于剔除主列表。"""
+    probe = url + ("&" if "?" in url else "?") + "ac=videolist&wd=" + urllib.parse.quote(keyword)
+    code, text, ms, err = http_get(probe, limit=64 * 1024)
+    if err or code != 200:
+        return False, 0
+    try:
+        data = json.loads(text)
+    except Exception:  # noqa: BLE001
+        return False, 0
+    items = data.get("list") or []
+    return bool(items), len(items)
+
+
 def probe_vod(url, attempt=2):
     probe = url + ("&ac=list" if "?" in url else "?ac=list")
     last = None
@@ -208,10 +225,15 @@ def probe_vod(url, attempt=2):
         else:
             head = text[:4000]
             if any(m in head for m in VOD_OK_MARKERS):
-                return {"ok": True, "ms": ms, "http": code, "reason": ""}
+                ok, cnt = probe_search(url)
+                return {"ok": True, "ms": ms, "http": code, "reason": "",
+                        "search_ok": ok, "search_count": cnt}
             if head.lstrip().startswith(("{", "<")):
-                return {"ok": True, "ms": ms, "http": code, "reason": "格式存疑但可访问"}
-            last = {"ok": False, "ms": ms, "http": code, "reason": "返回内容异常"}
+                ok, cnt = probe_search(url)
+                return {"ok": True, "ms": ms, "http": code, "reason": "格式存疑但可访问",
+                        "search_ok": ok, "search_count": cnt}
+            last = {"ok": False, "ms": ms, "http": code, "reason": "返回内容异常",
+                    "search_ok": False, "search_count": 0}
         if i + 1 < attempt:
             time.sleep(0.6)
     return last
@@ -460,6 +482,15 @@ def main():
                     liveSources=[to_live(x) for x in live_sorted])
         write_json(os.path.join(DIST_DIR, "config-full.json"), full)
         write_json(os.path.join(DIST_DIR, "sources.json"), sources)
+
+        # 能真实搜到片的子集（受 Cloudflare 影响的站点会被排除，仅供参考）
+        cn_sources = [to_source(x) for x in vod_alive
+                      if x["_probe"].get("search_ok")][:args.max]
+        if len(cn_sources) >= 3:
+            write_json(os.path.join(DIST_DIR, "config-cn.json"),
+                       dict(config, name="我的影视源 · 实测可搜索子集",
+                            sources=cn_sources))
+            log("  可搜索子集: %d 条" % len(cn_sources))
 
         status = {
             "checked_at": started.isoformat(timespec="seconds"),
