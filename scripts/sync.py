@@ -429,10 +429,17 @@ def main():
             % (prev_count, len(sources)))
         return 2
 
+    # 只有源集合真的变化时才更新产物，避免每天产生只有时间戳变化的水提交
+    prev_sig = [[s.get("url") for s in (prev.get("sources") or [])],
+                [l.get("url") for l in (prev.get("liveSources") or [])]]
+    new_sig = [[s["url"] for s in sources], [l["url"] for l in lives]]
+    unchanged = bool(prev.get("sources")) and prev_sig == new_sig
+
     config = {
         "name": "我的影视源 · 每日自动更新",
         "version": 2,
-        "updated_at": started.isoformat(timespec="seconds"),
+        "updated_at": prev.get("updated_at", started.isoformat(timespec="seconds"))
+        if unchanged else started.isoformat(timespec="seconds"),
         "sources": sources,
         "liveSources": lives,
     }
@@ -441,29 +448,33 @@ def main():
     with open(os.path.join(ROOT, "vod.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(s["url"] for s in sources) + "\n")
 
-    # 全量备份：包含未通过测活的条目，供设备端或人工兜底
-    full = dict(config, name="我的影视源 · 全量(含未验证)", sources=[to_source(x) for x in vod_sorted],
-                liveSources=[to_live(x) for x in live_sorted])
-    write_json(os.path.join(DIST_DIR, "config-full.json"), full)
-    write_json(os.path.join(DIST_DIR, "sources.json"), sources)
+    if unchanged:
+        log("  源集合与上一版一致，跳过状态文件重写")
+    else:
+        # 全量备份：包含未通过测活的条目，供设备端或人工兜底
+        full = dict(config, name="我的影视源 · 全量(含未验证)",
+                    sources=[to_source(x) for x in vod_sorted],
+                    liveSources=[to_live(x) for x in live_sorted])
+        write_json(os.path.join(DIST_DIR, "config-full.json"), full)
+        write_json(os.path.join(DIST_DIR, "sources.json"), sources)
 
-    status = {
-        "checked_at": started.isoformat(timespec="seconds"),
-        "vod": [{"name": x.get("name") or origin_of(x["url"]), "url": x["url"],
-                 "origin": x.get("origin", ""), **x["_probe"]} for x in vod_sorted],
-        "live": [{"name": x.get("name") or origin_of(x["url"]), "url": x["url"],
-                  "published": x.get("_publish", ""),
-                  "origin": x.get("origin", ""), **x["_probe"]} for x in live_sorted],
-        "errors": errors,
-        "summary": {
-            "vod_total": len(vod_pool), "vod_alive": len(vod_alive),
-            "vod_published": len(sources),
-            "live_total": len(live_pool), "live_alive": len(live_alive),
-            "live_published": len(lives),
-            "duration_sec": int((now_cst() - started).total_seconds()),
-        },
-    }
-    write_json(os.path.join(DIST_DIR, "status.json"), status)
+        status = {
+            "checked_at": started.isoformat(timespec="seconds"),
+            "vod": [{"name": x.get("name") or origin_of(x["url"]), "url": x["url"],
+                     "origin": x.get("origin", ""), **x["_probe"]} for x in vod_sorted],
+            "live": [{"name": x.get("name") or origin_of(x["url"]), "url": x["url"],
+                      "published": x.get("_publish", ""),
+                      "origin": x.get("origin", ""), **x["_probe"]} for x in live_sorted],
+            "errors": errors,
+            "summary": {
+                "vod_total": len(vod_pool), "vod_alive": len(vod_alive),
+                "vod_published": len(sources),
+                "live_total": len(live_pool), "live_alive": len(live_alive),
+                "live_published": len(lives),
+                "duration_sec": int((now_cst() - started).total_seconds()),
+            },
+        }
+        write_json(os.path.join(DIST_DIR, "status.json"), status)
 
     log("[4/4] 完成：点播 %d 条 / 直播 %d 条 / 耗时 %ds"
         % (len(sources), len(lives), status["summary"]["duration_sec"]))
