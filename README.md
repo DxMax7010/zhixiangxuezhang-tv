@@ -11,21 +11,31 @@
 
 ## 一、订阅地址
 
-把下面的 `DxMax7010` 换成你的 GitHub 用户名，挑一条网络能通的填进客户端：
+仓库：`https://github.com/DxMax7010/zhixiangxuezhang-tv`（Public）
 
-| 方式 | 地址 | 说明 |
-| --- | --- | --- |
-| GitHub 原始 | `https://raw.githubusercontent.com/DxMax7010/tv-sources/main/config.json` | 最标准，国内部分网络可能不稳 |
-| jsDelivr | `https://cdn.jsdelivr.net/gh/DxMax7010/tv-sources@main/config.json` | 有缓存，更新最多延迟 12 小时 |
-| ghfast 加速 | `https://ghfast.top/https://raw.githubusercontent.com/DxMax7010/tv-sources/main/config.json` | 国内相对好连 |
+| 优先级 | 方式 | 地址 | 实测情况（2026-12-02） |
+| --- | --- | --- | --- |
+| ① 首选 | ghfast 加速 | `https://ghfast.top/https://raw.githubusercontent.com/DxMax7010/zhixiangxuezhang-tv/main/config.json` | 0.8s，内容最新，国内最稳 |
+| ② 备选 | GitHub 原始 | `https://raw.githubusercontent.com/DxMax7010/zhixiangxuezhang-tv/main/config.json` | 时通时断，通时也要 10s+ |
+| ③ 兜底 | jsDelivr | `https://cdn.jsdelivr.net/gh/DxMax7010/zhixiangxuezhang-tv@main/config.json` | **有缓存，实测落后于最新版**，只在前两条都挂时用 |
 
-> 手机和电视优先试第 1 条，连不上换第 3 条；都不行再用第 2 条。
+> **为什么 jsDelivr 排最后**：它按提交缓存 CDN，新内容要等缓存过期（可达数小时）才生效。
+> 实测同一时刻 jsDelivr 返回旧版（16 个源）、ghfast 返回新版（29 个源）。
+> 急着要最新就手动刷新缓存：浏览器打开
+> `https://purge.jsdelivr.net/gh/DxMax7010/zhixiangxuezhang-tv@main/config.json`
 
 ### 在客户端里填哪里
 
-- **LibreTV / 同类自制播放器**：设置 → 源管理 → 数据源订阅 → 粘贴地址 → 订阅。
-- **TVBox / 影视仓系**：这类客户端吃的是 `sites/lives` 结构的配置，不能直接用它订阅本库；
-  如果你需要，本库可以额外产出一份 TVBox 单仓配置（见文末「扩展」）。
+- **LibreTV / 同类自制播放器（手机、电脑、电视通用）**：设置 → 源管理 → 数据源订阅 →
+  粘贴地址 → 订阅。只需要地址，不需要下载文件。
+- **支持 m3u 的直播播放器**：填 `dist/live.m3u` 的 ghfast 地址（若存在），或直接用库里某条直播源地址。
+- **只认纯文本的客户端**：填 `vod.txt`（一行一个接口），部分自制工具吃这种。
+- **TVBox / 影视仓系**：这类客户端吃 `sites/lives` 结构，**不能**直接订阅本库的
+  `config.json`；需要的话可另出一份 TVBox 单仓配置（见文末「扩展」）。
+
+> 验证链接是否有效：把地址粘到手机或电脑**浏览器地址栏**回车，
+> 能直接显示一大段 JSON（或下载到文件）就说明通，再填进客户端。
+> 若浏览器能开、客户端报错，通常是客户端不接受这个格式，而不是网络问题。
 
 ---
 
