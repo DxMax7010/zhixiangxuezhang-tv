@@ -300,6 +300,51 @@ def write_json(path, data):
         f.write("\n")
 
 
+def tvbox_key(url, used):
+    """TVBox 要求 key 唯一且尽量是纯字母数字，用主机名派生"""
+    host = origin_of(url).split("://")[-1]
+    base = re.sub(r"[^a-z0-9]", "", host.lower())[:16] or "site"
+    key, n = base, 2
+    while key in used:
+        key = "%s%d" % (base, n)
+        n += 1
+    used.add(key)
+    return key
+
+
+def build_tvbox(sources, lives, updated_at):
+    """生成 TVBox / 影视仓可用的单仓配置（sites 为 CMS 接口，lives 为 m3u）"""
+    used, sites = set(), []
+    for s in sources:
+        sites.append({
+            "key": tvbox_key(s["url"], used),
+            "name": s["name"],
+            "type": 1,              # 1 = 苹果CMS 采集接口
+            "api": s["url"],
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 0,        # 多数采集站不支持分类筛选，关掉更稳
+        })
+    live_items = []
+    for l in lives:
+        item = {"name": l["name"], "type": 0, "url": l["url"], "playerType": 1}
+        if l.get("epg"):
+            item["epg"] = l["epg"]
+        live_items.append(item)
+    return {
+        "name": "我的影视源 · TVBox",
+        "version": 1,
+        "updated_at": updated_at,
+        "spider": "",               # 无爬虫，全部走 CMS 直连
+        "wallpaper": "",
+        "logo": "",
+        "sites": sites,
+        "lives": live_items,
+        "parses": [],
+        "flags": [],
+    }
+
+
 def merge_dedupe(pool, seen):
     out = []
     for item in pool:
@@ -527,6 +572,12 @@ def main():
         write_json(cn_path, dict(config, name="我的影视源 · 实测可搜索子集",
                                  sources=cn_sources))
         log("  可搜索子集: %d 条" % len(cn_sources))
+
+    # TVBox / 影视仓格式（sites/lives 结构），与 LibreTV 格式并存、互不影响
+    tvbox_path = os.path.join(DIST_DIR, "tvbox.json")
+    if not unchanged or not os.path.exists(tvbox_path):
+        write_json(tvbox_path, build_tvbox(sources, lives, config["updated_at"]))
+        log("  TVBox 配置: 站点 %d / 直播 %d" % (len(sources), len(lives)))
 
     log("[4/4] 完成：点播 %d 条 / 直播 %d 条 / 耗时 %ds%s"
         % (len(sources), len(lives),

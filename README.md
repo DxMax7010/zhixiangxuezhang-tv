@@ -45,6 +45,7 @@
 config.json            ← 主订阅文件（LibreTV-SourceList v2），设备填这个
 vod.txt                ← 纯接口清单，一行一个地址，兼容只认纯文本的客户端
 dist/config-cn.json    ← 「实测能搜到片」的子集，搜索卡顿时换这个
+dist/tvbox.json        ← TVBox / 影视仓格式（sites/lives），这类 App 填这个
 dist/config-full.json  ← 全量清单，含本次未通过测活的源（备用/手动排查）
 dist/status.json       ← 每个源的实测延迟、HTTP 状态、失败原因
 dist/sources.json      ← 裸数组格式，兼容部分自制客户端
@@ -156,7 +157,33 @@ python scripts/sync.py --max 60   # 本次最多发布 60 条
 
 ---
 
-## 七、常见问题
+## 七、TVBox / 影视仓怎么用
+
+这类 App（影视仓、TVBox、喵影视等）只认 `sites/lives` 结构，**不能**填 `config.json`。
+本库每天自动额外生成一份 TVBox 单仓配置：
+
+| 方式 | 地址 |
+| --- | --- |
+| 首选（加速） | `https://ghfast.top/https://raw.githubusercontent.com/DxMax7010/zhixiangxuezhang-tv/main/dist/tvbox.json` |
+| 直连 | `https://raw.githubusercontent.com/DxMax7010/zhixiangxuezhang-tv/main/dist/tvbox.json` |
+| 兜底 | `https://cdn.jsdelivr.net/gh/DxMax7010/zhixiangxuezhang-tv@main/dist/tvbox.json` |
+
+填法：**设置 → 配置地址 / 接口** → 粘贴 → 确定 → 重启 App（多数版本需要重进一次才加载）。
+
+这份配置的特点：
+
+- `sites` 全部是 `type: 1` 的苹果CMS 接口，**不依赖任何 spider 爬虫**，所以不会出现
+  「spider 加载失败」；代价是不能播放需爬虫解析的站点。
+- `filterable: 0`：关掉分类筛选。多数采集站不支持，开着反而会让某些版本报错。
+- `lives` 是 6 条 m3u，带 EPG。
+- 站点 `key` 由域名派生（如 `lzizy1com`），保持稳定，换源不会导致收藏丢失。
+
+> 注意：`建安影视`、`非凡直连` 等少数源是 `http://` 明文地址。Android 9 以上的
+> 部分 TVBox 版本默认禁止明文请求，若这几条打不开属正常，其余 `https://` 源不受影响。
+
+---
+
+## 八、常见问题
 
 **Q：设备提示拉取失败 / 一片空白？**
 A：先确认仓库是 **Public**。私有仓库需要 Token，绝大多数播放器不支持。再换表里另外两条地址试。
@@ -170,7 +197,7 @@ A：改完记得同步更新 `README` 里的订阅地址，以及在客户端重
 
 ---
 
-## 八、免责声明
+## 九、免责声明
 
 本仓库只做「地址聚合与可用性检测」，**不存储、不上传、不分发任何视频内容**。
 所有内容均来自第三方公开接口，版权归原权利人所有。请勿用于商业用途，使用风险自负。
