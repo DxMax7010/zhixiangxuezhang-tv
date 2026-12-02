@@ -430,11 +430,12 @@ def main():
         return 2
 
     # 只有源集合真的变化时才更新产物，避免每天产生只有时间戳变化的水提交
-    # 直播源用规范化后的原始地址比对，避免镜像切换被误判为变化
-    prev_sig = [[s.get("url") for s in (prev.get("sources") or [])],
-                [canonical(l.get("url", "")) for l in (prev.get("liveSources") or [])]]
-    new_sig = [[s["url"] for s in sources],
-               [canonical(x["url"]) for x in live_alive[:MAX_LIVE]]]
+    # 用排序后的集合比对：延迟排序每次不同，但内容相同就不该算变化
+    # 直播源用规范化后的原始地址，避免镜像切换被误判
+    prev_sig = [sorted(s.get("url") for s in (prev.get("sources") or [])),
+                sorted(canonical(l.get("url", "")) for l in (prev.get("liveSources") or []))]
+    new_sig = [sorted(s["url"] for s in sources),
+               sorted(canonical(x["url"]) for x in live_alive[:MAX_LIVE])]
     unchanged = bool(prev.get("sources")) and prev_sig == new_sig
     if unchanged:
         # 源集合没变，但已发布的直播镜像可能已失效，失效则强制刷新
