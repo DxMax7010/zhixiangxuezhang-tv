@@ -34,6 +34,7 @@
 ```
 config.json            ← 主订阅文件（LibreTV-SourceList v2），设备填这个
 vod.txt                ← 纯接口清单，一行一个地址，兼容只认纯文本的客户端
+dist/config-cn.json    ← 「实测能搜到片」的子集，搜索卡顿时换这个
 dist/config-full.json  ← 全量清单，含本次未通过测活的源（备用/手动排查）
 dist/status.json       ← 每个源的实测延迟、HTTP 状态、失败原因
 dist/sources.json      ← 裸数组格式，兼容部分自制客户端
@@ -42,6 +43,15 @@ sources/custom.json    ← 你自己的源（改这里，推送即生效）
 scripts/sync.py        ← 抓取 + 测活 + 生成脚本
 .github/workflows/sync.yml ← 每天 04:00 自动跑
 ```
+
+**两个订阅怎么选**
+
+| 文件 | 内容 | 适合 |
+| --- | --- | --- |
+| `config.json` | 全部通过端口测活的源（当前 21 个） | 默认用这个，覆盖面最大 |
+| `dist/config-cn.json` | 额外通过了「真实关键词搜索」的源（当前 15 个） | 搜索经常转圈超时，想要更快更稳 |
+
+部分采集站有 Cloudflare 人机校验，脚本探测会被拦、浏览器能过，所以子集是保守结果，宁可少收录。
 
 `config.json` 结构（LibreTV-SourceList v2）：
 
