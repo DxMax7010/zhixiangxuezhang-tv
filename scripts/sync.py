@@ -430,10 +430,19 @@ def main():
         return 2
 
     # 只有源集合真的变化时才更新产物，避免每天产生只有时间戳变化的水提交
+    # 直播源用规范化后的原始地址比对，避免镜像切换被误判为变化
     prev_sig = [[s.get("url") for s in (prev.get("sources") or [])],
-                [l.get("url") for l in (prev.get("liveSources") or [])]]
-    new_sig = [[s["url"] for s in sources], [l["url"] for l in lives]]
+                [canonical(l.get("url", "")) for l in (prev.get("liveSources") or [])]]
+    new_sig = [[s["url"] for s in sources],
+               [canonical(x["url"]) for x in live_alive[:MAX_LIVE]]]
     unchanged = bool(prev.get("sources")) and prev_sig == new_sig
+    if unchanged:
+        # 源集合没变，但已发布的直播镜像可能已失效，失效则强制刷新
+        for l in (prev.get("liveSources") or []):
+            if not probe_live(l.get("url", ""), attempt=1)["ok"]:
+                log("  直播镜像失效，强制刷新: %s" % l.get("url", "")[:60])
+                unchanged = False
+                break
 
     config = {
         "name": "我的影视源 · 每日自动更新",
