@@ -155,8 +155,24 @@ def mirror_candidates(url, prefixes):
 
 # ---------------------------------------------------------------- 上游解析
 
+def load_json_lenient(text):
+    """TVBox 配置常见 BOM 头、// 行注释、尾逗号，直接 json.loads 会失败"""
+    t = text.lstrip("\ufeff").strip()
+    try:
+        return json.loads(t)
+    except Exception:  # noqa: BLE001
+        pass
+    t = "\n".join(ln for ln in t.splitlines() if not ln.strip().startswith("//"))
+    t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+    i, j = t.find("{"), t.rfind("}")
+    if i > 0 and j > i:
+        t = t[i:j + 1]
+    t = re.sub(r",\s*([}\]])", r"\1", t)
+    return json.loads(t)
+
+
 def parse_tvbox(text):
-    data = json.loads(text)
+    data = load_json_lenient(text)
     vod = []
     for site in data.get("sites") or []:
         if site.get("type") == 1:
@@ -372,10 +388,12 @@ def main():
     vod_pool, live_pool, errors = collect(conf, prefixes)
 
     custom_vod = [{"name": clean_name(x.get("name")), "url": normalize_api(x.get("url", "")),
-                   "origin": "自建", "keep": True, "isAdult": bool(x.get("isAdult", False))}
+                   "origin": "自建", "keep": bool(x.get("keep", True)),
+                   "isAdult": bool(x.get("isAdult", False))}
                   for x in (custom.get("sources") or []) if normalize_api(x.get("url", ""))]
     custom_live = [{"name": clean_name(x.get("name")), "url": normalize_api(x.get("url", "")),
-                    "epg": x.get("epg", ""), "origin": "自建", "keep": True}
+                    "epg": x.get("epg", ""), "origin": "自建",
+                    "keep": bool(x.get("keep", True))}
                    for x in (custom.get("liveSources") or []) if normalize_api(x.get("url", ""))]
 
     seen = set()

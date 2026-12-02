@@ -1,6 +1,21 @@
 {
-  "_comment": "你自己的源放这里。keep=true 表示无论测活结果如何都保留（不会被自动脚本删掉）。改完推送即生效。",
-  "version": 1,
-  "sources": [],
-  "liveSources": []
+  "_comment": "自建源清单：会永远置顶，且不受每日测活剔除（keep 默认 true，改成 false 则交由测活决定去留）。改完提交即生效。",
+  "_tested_at": "2026-12-02",
+  "_test_method": "每条均以真实关键词（庆余年 / 流浪地球）各搜一次，要求两次都返回带 vod_play_url 的条目才算通过",
+  "version": 2,
+  "sources": [
+    { "name": "非凡影视", "url": "https://api.ffzyapi.com/api.php/provide/vod", "note": "两轮 8/4 条带播放" },
+    { "name": "非凡直连", "url": "http://ffzy.tv/api.php/provide/vod", "note": "两轮 8/4 条，417ms 最快" },
+    { "name": "红牛资源", "url": "https://www.hongniuzy2.com/api.php/provide/vod", "note": "两轮 8/5 条" },
+    { "name": "百度资源", "url": "https://api.apibdzy.com/api.php/provide/vod", "note": "两轮均 2 条，条目少但稳定" },
+    { "name": "无尽资源", "url": "https://api.wujinapi.com/api.php/provide/vod", "note": "两轮 9/5 条" },
+    { "name": "火狐采集", "url": "https://hhzyapi.com/api.php/provide/vod", "note": "两轮 8/5 条" },
+    { "name": "量子资源", "url": "https://lzizy1.com/api.php/provide/vod", "note": "两轮均 20 条，命中率最高" },
+    { "name": "建安影视", "url": "http://154.219.117.232:9981/jacloudapi.php/provide/vod", "note": "两轮均 20 条；IP 直连，若失效请删" },
+    { "name": "淘片资源", "url": "https://taopianapi.com/cjapi/mc/vod/json.html", "note": "两轮 2/3 条，延迟偏高" }
+  ],
+  "liveSources": [
+    { "name": "YueChan · 央视卫视", "url": "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u", "epg": "https://epg.pw/xmltv/epg_CN.xml" },
+    { "name": "Kimentanm · 央视卫视", "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u", "epg": "https://epg.pw/xmltv/epg_CN.xml" }
+  ]
 }
