@@ -482,16 +482,6 @@ def main():
                     liveSources=[to_live(x) for x in live_sorted])
         write_json(os.path.join(DIST_DIR, "config-full.json"), full)
         write_json(os.path.join(DIST_DIR, "sources.json"), sources)
-
-        # 能真实搜到片的子集（受 Cloudflare 影响的站点会被排除，仅供参考）
-        cn_sources = [to_source(x) for x in vod_alive
-                      if x["_probe"].get("search_ok")][:args.max]
-        if len(cn_sources) >= 3:
-            write_json(os.path.join(DIST_DIR, "config-cn.json"),
-                       dict(config, name="我的影视源 · 实测可搜索子集",
-                            sources=cn_sources))
-            log("  可搜索子集: %d 条" % len(cn_sources))
-
         status = {
             "checked_at": started.isoformat(timespec="seconds"),
             "vod": [{"name": x.get("name") or origin_of(x["url"]), "url": x["url"],
@@ -509,6 +499,16 @@ def main():
             },
         }
         write_json(os.path.join(DIST_DIR, "status.json"), status)
+
+    # 能真实搜到片的子集（受 Cloudflare 人机校验影响的站点会被排除，仅供参考）
+    # 源集合没变时也补写一次，避免新文件因幂等判断而永远不生成
+    cn_path = os.path.join(DIST_DIR, "config-cn.json")
+    cn_sources = [to_source(x) for x in vod_alive
+                  if x["_probe"].get("search_ok")][:args.max]
+    if len(cn_sources) >= 3 and (not unchanged or not os.path.exists(cn_path)):
+        write_json(cn_path, dict(config, name="我的影视源 · 实测可搜索子集",
+                                 sources=cn_sources))
+        log("  可搜索子集: %d 条" % len(cn_sources))
 
     log("[4/4] 完成：点播 %d 条 / 直播 %d 条 / 耗时 %ds%s"
         % (len(sources), len(lives),
