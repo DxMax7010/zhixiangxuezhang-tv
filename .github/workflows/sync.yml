@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: 准备 Python
         uses: actions/setup-python@v5
@@ -45,4 +47,14 @@ jobs:
             exit 0
           fi
           git commit -m "chore: 自动同步 $(date -u '+%Y-%m-%d %H:%M UTC')"
-          git push
+          # 并发运行时远端可能已被另一次任务推进，失败则先变基再重试
+          for i in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "推送成功（第 $i 次）"
+              exit 0
+            fi
+            echo "::warning::推送被拒，第 $i 次重试前先同步远端"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          done
+          echo "::error::重试 3 次仍无法推送"
+          exit 1
