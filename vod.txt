@@ -1,0 +1,16 @@
+http://ffzy5.tv/api.php/provide/vod/from/ffm3u8
+http://api.apibdzy.com/api.php/provide/vod
+http://sdzyapi.com/api.php/provide/vod
+https://taopianapi.com/cjapi/mc10/vod/json.html
+http://360zyzz.com/api.php/provide/vod
+https://api.yyzy-tv.vip/inc/apijson.php
+https://jyzyapi.com/provide/vod
+https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8
+https://jszyapi.com/api.php/provide/vod/from/jsm3u8
+https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8
+https://hhzyapi.com/api.php/provide/vod/from/hhm3u8
+https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8
+https://api.wujinapi.net/api.php/provide/vod
+https://www.huyaapi.com/api.php/provide/vod/from/hym3u8
+http://bfzy1.tv/api.php/provide/vod
+https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8

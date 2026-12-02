@@ -1,0 +1,49 @@
+{
+  "_comment": "上游清单。type: tvbox=TVBox/影视仓配置, libretv=LibreTV-SourceList, m3u=直播列表, plain=一行一个接口地址。enabled=false 可临时停用。",
+  "version": 1,
+  "live_mirrors": ["https://ghfast.top/", "https://gh-proxy.com/"],
+  "vod": [
+    {
+      "name": "Trimmy7 秒播仓",
+      "type": "tvbox",
+      "url": "https://raw.githubusercontent.com/Trimmy7/tv-config/main/vod.json",
+      "enabled": true
+    },
+    {
+      "name": "Trimmy7 镜像",
+      "type": "tvbox",
+      "url": "https://raw.githubusercontent.com/tl566/Trimmy7-tv-config/main/vod.json",
+      "enabled": true
+    }
+  ],
+  "live": [
+    {
+      "name": "精选直播 · Trimmy7",
+      "type": "m3u",
+      "url": "https://raw.githubusercontent.com/Trimmy7/tv-config/main/live_plus.m3u",
+      "epg": "https://epg.pw/xmltv/epg_CN.xml",
+      "enabled": true
+    },
+    {
+      "name": "IPTV-API · 自动测速",
+      "type": "m3u",
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+      "epg": "https://epg.pw/xmltv/epg_CN.xml",
+      "enabled": true
+    },
+    {
+      "name": "IPTV-ORG · 中国",
+      "type": "m3u",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "epg": "https://epg.pw/xmltv/epg_CN.xml",
+      "enabled": true
+    },
+    {
+      "name": "fanmingming · IPv6",
+      "type": "m3u",
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+      "epg": "https://epg.pw/xmltv/epg_CN.xml",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "_comment": "你自己的源放这里。keep=true 表示无论测活结果如何都保留（不会被自动脚本删掉）。改完推送即生效。",
+  "version": 1,
+  "sources": [],
+  "liveSources": []
+}

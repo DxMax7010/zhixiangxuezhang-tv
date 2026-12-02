@@ -1,0 +1,474 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+聚合上游视频源 -> 实测存活 -> 生成订阅文件
+
+用法:
+    python scripts/sync.py              # 抓取 + 测活 + 生成
+    python scripts/sync.py --no-probe   # 只抓取不测活（离线调试）
+    python scripts/sync.py --max 30     # 限制发布条目数
+
+输出:
+    config.json           LibreTV-SourceList v2 订阅文件（手机/电视填这个链接）
+    vod.txt               纯接口清单，一行一个
+    dist/status.json      每个源的实测明细
+    dist/config-full.json 全量清单（含未通过测活的，作备用）
+"""
+
+import argparse
+import json
+import os
+import re
+import socket
+import sys
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC_DIR = os.path.join(ROOT, "sources")
+DIST_DIR = os.path.join(ROOT, "dist")
+
+CST = timezone(timedelta(hours=8))
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+TIMEOUT = 8
+WORKERS = 16
+MAX_VOD = 40
+MAX_LIVE = 12
+DEFAULT_PROXY = "https://ghfast.top/"
+
+VOD_OK_MARKERS = ('"list"', '"code":1', '"code": 1', "<list", "vod_id", "<video>")
+PROXY_PREFIXES = ("https://ghfast.top/", "https://gh-proxy.com/",
+                  "https://ghproxy.net/", "https://mirror.ghproxy.com/")
+
+RAW_RE = re.compile(r"^https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.+)$")
+
+
+# ---------------------------------------------------------------- 基础工具
+
+def now_cst():
+    return datetime.now(CST)
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def http_get(url, timeout=TIMEOUT, limit=200 * 1024):
+    """返回 (status_code, text, elapsed_ms, error)"""
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": "*/*",
+        "Accept-Language": "zh-CN,zh;q=0.9",
+    })
+    started = time.time()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read(limit)
+            code = resp.getcode()
+        elapsed = int((time.time() - started) * 1000)
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            text = raw.decode("gbk", errors="replace")
+        return code, text, elapsed, None
+    except urllib.error.HTTPError as e:
+        return e.code, "", int((time.time() - started) * 1000), "HTTP %s" % e.code
+    except (socket.timeout, TimeoutError):
+        return 0, "", int((time.time() - started) * 1000), "超时"
+    except urllib.error.URLError as e:
+        return 0, "", int((time.time() - started) * 1000), str(e.reason)[:80]
+    except Exception as e:  # noqa: BLE001
+        return 0, "", int((time.time() - started) * 1000), str(e)[:80]
+
+
+def normalize_api(url):
+    if not url:
+        return ""
+    url = str(url).strip().strip('"').strip("'")
+    if not url.startswith(("http://", "https://")):
+        return ""
+    while url.endswith("/"):
+        url = url[:-1]
+    return url
+
+
+def origin_of(url):
+    m = re.match(r"(https?://[^/]+)", url)
+    return m.group(1) if m else ""
+
+
+def canonical(url):
+    """把镜像/加速地址还原成原始地址，用于去重"""
+    u = url.strip()
+    for p in PROXY_PREFIXES:
+        if u.startswith(p):
+            u = u[len(p):]
+            break
+    m = re.match(r"^https?://cdn\.jsdelivr\.net/gh/([^/@]+)/([^@/]+)@([^/]+)/(.+)$", u)
+    if m:
+        u = "https://raw.githubusercontent.com/%s/%s/%s/%s" % m.groups()
+    u = re.sub(r"^https?://", "", u.lower()).split("?")[0]
+    return u.rstrip("/")
+
+
+def dedupe_key(url):
+    """按 主机 + 路径 去重，忽略协议与查询串"""
+    return canonical(url)
+
+
+def clean_name(name, fallback=""):
+    name = (name or "").strip()
+    name = re.sub(r"\[\s*\d+\s*ms\s*\]", "", name)
+    name = re.sub(r"[🚀⚡🔥💎✨🌟⭐📡🎬🎞️]", "", name)
+    name = re.sub(r"\s+", " ", name).strip()
+    return name or fallback
+
+
+def proxy_for(url, prefix):
+    """GitHub 原始地址套加速前缀，其余原样返回"""
+    if prefix and url.startswith("https://raw.githubusercontent.com/"):
+        return prefix + url
+    return url
+
+
+def mirror_candidates(url, prefixes):
+    """
+    为 GitHub 原始地址生成镜像候选链（按国内可访问性排序）：
+    jsDelivr -> 各级加速前缀 -> 原始地址
+    非 GitHub 地址直接返回自身。
+    """
+    m = RAW_RE.match(url)
+    if not m:
+        return [url]
+    user, repo, branch, path = m.groups()
+    out = ["https://cdn.jsdelivr.net/gh/%s/%s@%s/%s" % (user, repo, branch, path)]
+    for p in prefixes:
+        out.append(p + url)
+    out.append(url)
+    return out
+
+
+# ---------------------------------------------------------------- 上游解析
+
+def parse_tvbox(text):
+    data = json.loads(text)
+    vod = []
+    for site in data.get("sites") or []:
+        if site.get("type") == 1:
+            api = normalize_api(site.get("api", ""))
+            if api:
+                vod.append({"name": clean_name(site.get("name")), "url": api})
+    return vod
+
+
+def parse_libretv(text):
+    data = json.loads(text)
+    if isinstance(data, list):
+        data = {"sources": data}
+    vod, live = [], []
+    for item in data.get("sources") or []:
+        api = normalize_api(item.get("url") or item.get("baseUrl") or "")
+        if api:
+            vod.append({"name": clean_name(item.get("name")), "url": api})
+    for item in data.get("liveSources") or []:
+        u = normalize_api(item.get("url", ""))
+        if u:
+            live.append({"name": clean_name(item.get("name")), "url": u,
+                         "epg": item.get("epg", "")})
+    return vod, live
+
+
+def parse_plain(text):
+    vod = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        api = normalize_api(line.split()[0])
+        if api:
+            vod.append({"name": "", "url": api})
+    return vod
+
+
+# ---------------------------------------------------------------- 测活
+
+def probe_vod(url, attempt=2):
+    probe = url + ("&ac=list" if "?" in url else "?ac=list")
+    last = None
+    for i in range(attempt):
+        code, text, ms, err = http_get(probe, limit=64 * 1024)
+        if err:
+            last = {"ok": False, "ms": ms, "http": code, "reason": err}
+        elif code != 200:
+            last = {"ok": False, "ms": ms, "http": code, "reason": "HTTP %s" % code}
+        else:
+            head = text[:4000]
+            if any(m in head for m in VOD_OK_MARKERS):
+                return {"ok": True, "ms": ms, "http": code, "reason": ""}
+            if head.lstrip().startswith(("{", "<")):
+                return {"ok": True, "ms": ms, "http": code, "reason": "格式存疑但可访问"}
+            last = {"ok": False, "ms": ms, "http": code, "reason": "返回内容异常"}
+        if i + 1 < attempt:
+            time.sleep(0.6)
+    return last
+
+
+def resolve_live(url, prefixes):
+    """逐个镜像尝试，返回 (最终发布地址, 探测结果)"""
+    last = {"ok": False, "ms": 0, "http": 0, "reason": "无可用地址"}
+    for cand in mirror_candidates(url, prefixes):
+        res = probe_live(cand, attempt=1)
+        if res["ok"]:
+            return cand, res
+        last = res
+        time.sleep(0.3)
+    return url, last
+
+
+def probe_live(url, attempt=2):
+    last = None
+    for i in range(attempt):
+        code, text, ms, err = http_get(url, limit=8 * 1024)
+        if err:
+            last = {"ok": False, "ms": ms, "http": code, "reason": err}
+        elif "#EXTM3U" in text or "#EXTINF" in text:
+            return {"ok": True, "ms": ms, "http": code, "reason": "m3u"}
+        elif ",#genre#" in text or re.search(r"^[^\n]+,[^\n]*http", text):
+            return {"ok": True, "ms": ms, "http": code, "reason": "txt"}
+        else:
+            last = {"ok": False, "ms": ms, "http": code, "reason": "不是有效直播列表"}
+        if i + 1 < attempt:
+            time.sleep(0.6)
+    return last
+
+
+# ---------------------------------------------------------------- 主流程
+
+def load_json(path, default):
+    if not os.path.exists(path):
+        return default
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def write_json(path, data):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def merge_dedupe(pool, seen):
+    out = []
+    for item in pool:
+        key = dedupe_key(item["url"])
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append(item)
+    return out
+
+
+def fetch_upstream(url, prefixes):
+    """抓取上游文件：原始地址优先，失败则依次降级到 jsDelivr / 加速前缀"""
+    cands = [url] + [c for c in mirror_candidates(url, prefixes) if c != url]
+    last = (0, "", 0, "无可用地址")
+    for cand in cands:
+        code, text, ms, err = http_get(cand, timeout=15)
+        if not err and code == 200 and text.strip():
+            return cand, text, ms, None
+        last = (code, text, ms, err)
+        time.sleep(0.8)
+    return url, last[1], last[2], last[3]
+
+
+def collect(conf, prefixes):
+    vod_pool, live_pool, errors = [], [], []
+    entries = [e for e in (conf.get("vod") or []) if e.get("enabled", True)]
+    entries += [e for e in (conf.get("live") or []) if e.get("enabled", True)]
+
+    for entry in entries:
+        name, kind, url = entry.get("name", ""), entry.get("type", ""), entry.get("url", "")
+        if not url:
+            continue
+        if kind == "m3u":
+            live_pool.append({"name": name or origin_of(url), "url": url,
+                              "epg": entry.get("epg", ""), "origin": name})
+            continue
+
+        used, text, ms, err = fetch_upstream(url, prefixes)
+        if err or not text.strip():
+            errors.append("%s 拉取失败: %s" % (name, err or "空内容"))
+            log("  ! 上游不可用: %s (%s)" % (name, err))
+            continue
+        if used != url:
+            log("  ~ %s 改走镜像: %s" % (name, used[:48]))
+        try:
+            if kind == "tvbox":
+                v, l = parse_tvbox(text), []
+            elif kind == "libretv":
+                v, l = parse_libretv(text)
+            elif kind == "plain":
+                v, l = parse_plain(text), []
+            else:
+                errors.append("%s 未知类型 %s" % (name, kind))
+                continue
+        except Exception as e:  # noqa: BLE001
+            errors.append("%s 解析失败: %s" % (name, e))
+            log("  ! 上游解析失败: %s (%s)" % (name, e))
+            continue
+
+        for item in v:
+            item["origin"] = name
+        for item in l:
+            item["origin"] = name
+        vod_pool.extend(v)
+        live_pool.extend(l)
+        log("  + %s: 点播 %d / 直播 %d" % (name, len(v), len(l)))
+
+    return vod_pool, live_pool, errors
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--no-probe", action="store_true")
+    parser.add_argument("--max", type=int, default=MAX_VOD)
+    args = parser.parse_args()
+
+    started = now_cst()
+    log("== 同步开始 %s" % started.strftime("%Y-%m-%d %H:%M:%S %z"))
+
+    conf = load_json(os.path.join(SRC_DIR, "upstreams.json"), {})
+    custom = load_json(os.path.join(SRC_DIR, "custom.json"), {})
+    prefixes = conf.get("live_mirrors") or ["https://ghfast.top/"]
+
+    log("[1/4] 拉取上游")
+    vod_pool, live_pool, errors = collect(conf, prefixes)
+
+    custom_vod = [{"name": clean_name(x.get("name")), "url": normalize_api(x.get("url", "")),
+                   "origin": "自建", "keep": True, "isAdult": bool(x.get("isAdult", False))}
+                  for x in (custom.get("sources") or []) if normalize_api(x.get("url", ""))]
+    custom_live = [{"name": clean_name(x.get("name")), "url": normalize_api(x.get("url", "")),
+                    "epg": x.get("epg", ""), "origin": "自建", "keep": True}
+                   for x in (custom.get("liveSources") or []) if normalize_api(x.get("url", ""))]
+
+    seen = set()
+    custom_vod = merge_dedupe(custom_vod, seen)
+    custom_live = merge_dedupe(custom_live, seen)
+    vod_pool = custom_vod + merge_dedupe(vod_pool, seen)
+    live_pool = custom_live + merge_dedupe(live_pool, seen)
+    log("  去重后 点播 %d / 直播 %d" % (len(vod_pool), len(live_pool)))
+
+    if args.no_probe:
+        for x in vod_pool + live_pool:
+            x["_probe"] = {"ok": True, "ms": 0, "http": 0, "reason": "跳过测活"}
+            x["_publish"] = x["url"]
+    else:
+        log("[2/4] 实测存活（并发 %d / 超时 %ds）" % (WORKERS, TIMEOUT))
+        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            jobs = {}
+            for x in vod_pool:
+                jobs[pool.submit(probe_vod, x["url"])] = x
+            for x in live_pool:
+                jobs[pool.submit(resolve_live, x["url"], prefixes)] = x
+            for fut in as_completed(jobs):
+                item = jobs[fut]
+                try:
+                    res = fut.result()
+                except Exception as e:  # noqa: BLE001
+                    res = {"ok": False, "ms": 0, "http": 0, "reason": str(e)[:60]}
+                if isinstance(res, tuple):
+                    item["_publish"], item["_probe"] = res
+                else:
+                    item["_publish"] = item["url"]
+                    item["_probe"] = res
+
+    def rank(item):
+        p = item["_probe"]
+        if item.get("keep"):
+            return (-2, p["ms"])          # 自建源永远置顶
+        return (0 if p["ok"] else 1, p["ms"])
+
+    vod_sorted = sorted(vod_pool, key=rank)
+    live_sorted = sorted(live_pool, key=rank)
+    vod_alive = [x for x in vod_sorted if x["_probe"]["ok"] or x.get("keep")]
+    live_alive = [x for x in live_sorted if x["_probe"]["ok"] or x.get("keep")]
+    log("  可用 点播 %d / 直播 %d" % (len(vod_alive), len(live_alive)))
+
+    log("[3/4] 生成订阅")
+    def to_source(x):
+        return {
+            "name": x.get("name") or origin_of(x["url"]),
+            "url": x["url"],
+            "detail": origin_of(x["url"]),
+            "isAdult": bool(x.get("isAdult", False)),
+        }
+
+    def to_live(x):
+        e = {"name": x.get("name") or origin_of(x["url"]),
+             "url": x.get("_publish") or x["url"]}
+        if x.get("epg"):
+            e["epg"] = x["epg"]
+        return e
+
+    sources = [to_source(x) for x in vod_alive[:args.max]]
+    lives = [to_live(x) for x in live_alive[:MAX_LIVE]]
+
+    # 熔断保护：上游整体抖动时不要用过小的结果覆盖已发布的配置
+    prev = load_json(os.path.join(ROOT, "config.json"), {})
+    prev_count = len(prev.get("sources") or [])
+    if not sources:
+        log("!! 本次未取到任何点播源，判定上游异常，保留现有 config.json 不变")
+        return 2
+    if prev_count >= 6 and len(sources) < prev_count * 0.5:
+        log("!! 点播源数量骤降 %d -> %d，判定异常，保留现有 config.json 不变"
+            % (prev_count, len(sources)))
+        return 2
+
+    config = {
+        "name": "我的影视源 · 每日自动更新",
+        "version": 2,
+        "updated_at": started.isoformat(timespec="seconds"),
+        "sources": sources,
+        "liveSources": lives,
+    }
+    write_json(os.path.join(ROOT, "config.json"), config)
+
+    with open(os.path.join(ROOT, "vod.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(s["url"] for s in sources) + "\n")
+
+    # 全量备份：包含未通过测活的条目，供设备端或人工兜底
+    full = dict(config, name="我的影视源 · 全量(含未验证)", sources=[to_source(x) for x in vod_sorted],
+                liveSources=[to_live(x) for x in live_sorted])
+    write_json(os.path.join(DIST_DIR, "config-full.json"), full)
+    write_json(os.path.join(DIST_DIR, "sources.json"), sources)
+
+    status = {
+        "checked_at": started.isoformat(timespec="seconds"),
+        "vod": [{"name": x.get("name") or origin_of(x["url"]), "url": x["url"],
+                 "origin": x.get("origin", ""), **x["_probe"]} for x in vod_sorted],
+        "live": [{"name": x.get("name") or origin_of(x["url"]), "url": x["url"],
+                  "published": x.get("_publish", ""),
+                  "origin": x.get("origin", ""), **x["_probe"]} for x in live_sorted],
+        "errors": errors,
+        "summary": {
+            "vod_total": len(vod_pool), "vod_alive": len(vod_alive),
+            "vod_published": len(sources),
+            "live_total": len(live_pool), "live_alive": len(live_alive),
+            "live_published": len(lives),
+            "duration_sec": int((now_cst() - started).total_seconds()),
+        },
+    }
+    write_json(os.path.join(DIST_DIR, "status.json"), status)
+
+    log("[4/4] 完成：点播 %d 条 / 直播 %d 条 / 耗时 %ds"
+        % (len(sources), len(lives), status["summary"]["duration_sec"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

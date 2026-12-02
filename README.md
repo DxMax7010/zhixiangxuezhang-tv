@@ -1,3 +1,153 @@
-# zhixiangxuezhang-tv
+# 📺 我的影视源 · 自动更新库
 
-影视源自动更新库，初始化中。
+一个放在 GitHub 上的「源中转仓」：把多个仍在维护的公开视频源聚合成一份订阅文件，每天自动抓取 + 实测存活 + 剔除死链。
+手机、电视上的播放器只要订阅**一个链接**，就能拿到最新可用的源，不用手动折腾。
+
+- 点播源：苹果 CMS V10 采集接口，聚合上游每日测活结果后**本机再实测一遍**
+- 直播源：m3u / txt 列表，自动挑选国内可访问的镜像（jsDelivr → 加速前缀 → 原始地址）
+- 自建源：你自己上传的源写在 `sources/custom.json`，**永远置顶且不会被自动剔除**
+
+---
+
+## 一、订阅地址
+
+把下面的 `DxMax7010` 换成你的 GitHub 用户名，挑一条网络能通的填进客户端：
+
+| 方式 | 地址 | 说明 |
+| --- | --- | --- |
+| GitHub 原始 | `https://raw.githubusercontent.com/DxMax7010/tv-sources/main/config.json` | 最标准，国内部分网络可能不稳 |
+| jsDelivr | `https://cdn.jsdelivr.net/gh/DxMax7010/tv-sources@main/config.json` | 有缓存，更新最多延迟 12 小时 |
+| ghfast 加速 | `https://ghfast.top/https://raw.githubusercontent.com/DxMax7010/tv-sources/main/config.json` | 国内相对好连 |
+
+> 手机和电视优先试第 1 条，连不上换第 3 条；都不行再用第 2 条。
+
+### 在客户端里填哪里
+
+- **LibreTV / 同类自制播放器**：设置 → 源管理 → 数据源订阅 → 粘贴地址 → 订阅。
+- **TVBox / 影视仓系**：这类客户端吃的是 `sites/lives` 结构的配置，不能直接用它订阅本库；
+  如果你需要，本库可以额外产出一份 TVBox 单仓配置（见文末「扩展」）。
+
+---
+
+## 二、文件说明
+
+```
+config.json            ← 主订阅文件（LibreTV-SourceList v2），设备填这个
+vod.txt                ← 纯接口清单，一行一个地址，兼容只认纯文本的客户端
+dist/config-full.json  ← 全量清单，含本次未通过测活的源（备用/手动排查）
+dist/status.json       ← 每个源的实测延迟、HTTP 状态、失败原因
+dist/sources.json      ← 裸数组格式，兼容部分自制客户端
+sources/upstreams.json ← 上游从哪来（改这里就能加减上游）
+sources/custom.json    ← 你自己的源（改这里，推送即生效）
+scripts/sync.py        ← 抓取 + 测活 + 生成脚本
+.github/workflows/sync.yml ← 每天 04:00 自动跑
+```
+
+`config.json` 结构（LibreTV-SourceList v2）：
+
+```json
+{
+  "name": "我的影视源 · 每日自动更新",
+  "version": 2,
+  "sources":     [{ "name": "某源", "url": "https://x/api.php/provide/vod", "detail": "https://x", "isAdult": false }],
+  "liveSources": [{ "name": "某直播", "url": "https://x/list.m3u", "epg": "https://x/epg.xml" }]
+}
+```
+
+---
+
+## 三、加自己的源
+
+编辑 `sources/custom.json`，提交推送，下一轮同步就会带上（也会立刻触发一次构建）：
+
+```json
+{
+  "version": 1,
+  "sources": [
+    { "name": "我的私有源", "url": "https://example.com/api.php/provide/vod" }
+  ],
+  "liveSources": [
+    { "name": "我的直播", "url": "https://example.com/my.m3u" }
+  ]
+}
+```
+
+规则：
+- `custom.json` 里的条目**永远保留**，即使某次测活失败也只是排到末尾，不会被删。
+- 想删掉就把它从 `custom.json` 里移除并推送。
+- 地址必须是公网 `http/https`，内网地址会被客户端过滤。
+
+---
+
+## 四、调整上游
+
+编辑 `sources/upstreams.json`：
+
+```json
+{
+  "vod":  [{ "name": "上游A", "type": "tvbox",   "url": "https://.../vod.json", "enabled": true }],
+  "live": [{ "name": "上游B", "type": "m3u",     "url": "https://.../live.m3u", "epg": "https://...", "enabled": true }],
+  "live_mirrors": ["https://ghfast.top/", "https://gh-proxy.com/"]
+}
+```
+
+`type` 支持：
+
+| type | 适用 |
+| --- | --- |
+| `tvbox` | TVBox/影视仓 配置，自动提取 `type=1` 的采集接口 |
+| `libretv` | LibreTV-SourceList 格式（含 sources / liveSources） |
+| `m3u` | 直播列表，直接把地址当直播源发布 |
+| `plain` | 一行一个接口地址的纯文本 |
+
+`enabled: false` 可临时停用某个上游，不用删掉。
+
+---
+
+## 五、自动更新怎么跑
+
+1. GitHub Actions 每天北京时间 **04:00** 自动执行，也可在 Actions 页手动 `Run workflow`。
+2. 抓上游 → 去重 → 逐条请求 `?ac=list` 实测 → 按延迟排序 → 生成订阅。
+3. 结果有变化才提交，没变化不产生空提交。
+4. **熔断保护**：如果某次抓到 0 个源，或数量比上一版少一半以上，判定上游异常，**保留旧文件不覆盖**，
+   任务标记失败。所以网络抖动不会把你的订阅清空。
+
+测活超时 8 秒、并发 16、失败重试 1 次；总上限 40 个点播源、12 个直播源（可在脚本顶部改）。
+
+> 注意：GitHub 的服务器在境外，个别源可能因为地域限制被误判为不可用。这种情况会出现在
+> `dist/status.json` 里，想强行保留就把它写进 `sources/custom.json`。
+
+---
+
+## 六、本地手动跑
+
+```bash
+python scripts/sync.py            # 完整同步
+python scripts/sync.py --no-probe # 跳过测活，只生成（调试用）
+python scripts/sync.py --max 60   # 本次最多发布 60 条
+```
+
+需要 Python 3.8+，只用了标准库，无需安装依赖。
+
+---
+
+## 七、常见问题
+
+**Q：设备提示拉取失败 / 一片空白？**
+A：先确认仓库是 **Public**。私有仓库需要 Token，绝大多数播放器不支持。再换表里另外两条地址试。
+
+**Q：源能用但搜索很慢？**
+A：死链会拖慢搜索。本库已经每天剔除死链，若某天仍慢，看 `dist/status.json` 里延迟高的条目，
+把上游里对应的关掉（`enabled: false`）。
+
+**Q：想换仓库名 / 用户名？**
+A：改完记得同步更新 `README` 里的订阅地址，以及在客户端重新订阅。
+
+---
+
+## 八、免责声明
+
+本仓库只做「地址聚合与可用性检测」，**不存储、不上传、不分发任何视频内容**。
+所有内容均来自第三方公开接口，版权归原权利人所有。请勿用于商业用途，使用风险自负。
+
+若某个上游不希望被收录，删除 `sources/upstreams.json` 中对应条目即可立即生效。
