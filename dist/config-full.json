@@ -1,24 +1,18 @@
 {
   "name": "我的影视源 · 全量(含未验证)",
   "version": 2,
-  "updated_at": "2026-12-02T11:15:26+08:00",
+  "updated_at": "2026-12-02T11:17:00+08:00",
   "sources": [
+    {
+      "name": "U酷秒播",
+      "url": "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8",
+      "detail": "https://api.ukuapi88.com",
+      "isAdult": false
+    },
     {
       "name": "极速秒播",
       "url": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8",
       "detail": "https://jszyapi.com",
-      "isAdult": false
-    },
-    {
-      "name": "金鹰秒播",
-      "url": "https://jyzyapi.com/provide/vod",
-      "detail": "https://jyzyapi.com",
-      "isAdult": false
-    },
-    {
-      "name": "非凡秒播",
-      "url": "http://ffzy5.tv/api.php/provide/vod/from/ffm3u8",
-      "detail": "http://ffzy5.tv",
       "isAdult": false
     },
     {
@@ -28,9 +22,9 @@
       "isAdult": false
     },
     {
-      "name": "虎牙秒播",
-      "url": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
-      "detail": "https://www.huyaapi.com",
+      "name": "闪电秒播",
+      "url": "http://sdzyapi.com/api.php/provide/vod",
+      "detail": "http://sdzyapi.com",
       "isAdult": false
     },
     {
@@ -40,15 +34,27 @@
       "isAdult": false
     },
     {
-      "name": "索尼秒播",
-      "url": "https://suoniapi.com/api.php/provide/vod",
-      "detail": "https://suoniapi.com",
+      "name": "火狐秒播",
+      "url": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8",
+      "detail": "https://hhzyapi.com",
       "isAdult": false
     },
     {
-      "name": "闪电秒播",
-      "url": "http://sdzyapi.com/api.php/provide/vod",
-      "detail": "http://sdzyapi.com",
+      "name": "金鹰秒播",
+      "url": "https://jyzyapi.com/provide/vod",
+      "detail": "https://jyzyapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "百度秒播",
+      "url": "http://api.apibdzy.com/api.php/provide/vod",
+      "detail": "http://api.apibdzy.com",
+      "isAdult": false
+    },
+    {
+      "name": "非凡秒播",
+      "url": "http://ffzy5.tv/api.php/provide/vod/from/ffm3u8",
+      "detail": "http://ffzy5.tv",
       "isAdult": false
     },
     {
@@ -64,33 +70,15 @@
       "isAdult": false
     },
     {
-      "name": "快车秒播",
-      "url": "http://caiji.kuaichezy.org/api.php/provide/vod",
-      "detail": "http://caiji.kuaichezy.org",
+      "name": "索尼秒播",
+      "url": "https://suoniapi.com/api.php/provide/vod",
+      "detail": "https://suoniapi.com",
       "isAdult": false
     },
     {
-      "name": "百度秒播",
-      "url": "http://api.apibdzy.com/api.php/provide/vod",
-      "detail": "http://api.apibdzy.com",
-      "isAdult": false
-    },
-    {
-      "name": "U酷秒播",
-      "url": "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8",
-      "detail": "https://api.ukuapi88.com",
-      "isAdult": false
-    },
-    {
-      "name": "火狐秒播",
-      "url": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8",
-      "detail": "https://hhzyapi.com",
-      "isAdult": false
-    },
-    {
-      "name": "暴风秒播",
-      "url": "http://bfzy1.tv/api.php/provide/vod",
-      "detail": "http://bfzy1.tv",
+      "name": "优质秒播",
+      "url": "https://api.yyzy-tv.vip/inc/apijson.php",
+      "detail": "https://api.yyzy-tv.vip",
       "isAdult": false
     },
     {
@@ -100,15 +88,27 @@
       "isAdult": false
     },
     {
+      "name": "快车秒播",
+      "url": "http://caiji.kuaichezy.org/api.php/provide/vod",
+      "detail": "http://caiji.kuaichezy.org",
+      "isAdult": false
+    },
+    {
       "name": "新浪秒播",
       "url": "http://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8",
       "detail": "http://api.xinlangapi.com",
       "isAdult": false
     },
     {
-      "name": "优质秒播",
-      "url": "https://api.yyzy-tv.vip/inc/apijson.php",
-      "detail": "https://api.yyzy-tv.vip",
+      "name": "暴风秒播",
+      "url": "http://bfzy1.tv/api.php/provide/vod",
+      "detail": "http://bfzy1.tv",
+      "isAdult": false
+    },
+    {
+      "name": "虎牙秒播",
+      "url": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "detail": "https://www.huyaapi.com",
       "isAdult": false
     },
     {
@@ -132,8 +132,8 @@
   ],
   "liveSources": [
     {
-      "name": "IPTV-ORG · 中国",
-      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "name": "IPTV-API · 自动测速",
+      "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
@@ -147,8 +147,8 @@
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "IPTV-API · 自动测速",
-      "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
+      "name": "IPTV-ORG · 中国",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     }
   ]
