@@ -437,13 +437,6 @@ def main():
     new_sig = [sorted(s["url"] for s in sources),
                sorted(canonical(x["url"]) for x in live_alive[:MAX_LIVE])]
     unchanged = bool(prev.get("sources")) and prev_sig == new_sig
-    if unchanged:
-        # 源集合没变，但已发布的直播镜像可能已失效，失效则强制刷新
-        for l in (prev.get("liveSources") or []):
-            if not probe_live(l.get("url", ""), attempt=1)["ok"]:
-                log("  直播镜像失效，强制刷新: %s" % l.get("url", "")[:60])
-                unchanged = False
-                break
 
     config = {
         "name": "我的影视源 · 每日自动更新",
