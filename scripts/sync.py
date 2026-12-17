@@ -237,10 +237,8 @@ def auto_parse_subscription(text, url, name=""):
     """自动识别订阅内容格式：LibreTV-SourceList / TVBox 配置 / 纯文本 / m3u。
     返回 (vod_list, live_list, fmt_desc)。对应客户端『粘贴地址即订阅』的体验。"""
     t = text.lstrip("\ufeff").strip()
-    # 1) 直播列表：m3u / txt
-    if "#EXTM3U" in t or "#EXTINF" in t:
-        return [], parse_live_text(t, name), "m3u"
-    # 2) JSON 类：TVBox(sites/lives) 或 LibreTV(sources/liveSources)
+    # 1) JSON 类优先：TVBox(sites/lives) 或 LibreTV(sources/liveSources)
+    #    注意：TVBox 配置的 rules 正则里常含 #EXTINF 字样，不能用「全文含 #EXTINF」判 m3u
     if t.startswith(("{", "[")):
         try:
             data = load_json_lenient(t)
@@ -256,6 +254,10 @@ def auto_parse_subscription(text, url, name=""):
             # 裸数组视为点播源
             v, l = parse_libretv(t)
             return v, l, "libretv"
+    # 2) 直播列表：m3u / txt —— 只看开头几行，避免 JSON 正文里的 #EXTINF 误命中
+    head = "\n".join(t.splitlines()[:5])
+    if head.startswith("#EXTM3U") or "#EXTINF:" in head:
+        return [], parse_live_text(t, name), "m3u"
     # 3) 兜底：一行一个接口的纯文本
     return parse_plain(t), [], "plain"
 
