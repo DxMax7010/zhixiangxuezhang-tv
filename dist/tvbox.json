@@ -1,11 +1,20 @@
 {
   "name": "我的影视源 · TVBox",
   "version": 1,
-  "updated_at": "2026-12-17T15:02:14+08:00",
+  "updated_at": "2026-12-18T07:16:57+08:00",
   "spider": "",
   "wallpaper": "",
   "logo": "",
   "sites": [
+    {
+      "key": "apiwujinapicom",
+      "name": "无尽资源",
+      "type": 1,
+      "api": "https://api.wujinapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
     {
       "key": "ffzytv",
       "name": "非凡直连",
@@ -25,28 +34,10 @@
       "filterable": 0
     },
     {
-      "key": "apiwujinapicom",
-      "name": "无尽资源",
-      "type": 1,
-      "api": "https://api.wujinapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
       "key": "apiapibdzycom",
       "name": "百度资源",
       "type": 1,
       "api": "https://api.apibdzy.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "taopianapicom",
-      "name": "淘片资源",
-      "type": 1,
-      "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -65,6 +56,15 @@
       "name": "建安影视",
       "type": 1,
       "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "taopianapicom",
+      "name": "淘片资源",
+      "type": 1,
+      "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -106,82 +106,10 @@
       "filterable": 0
     },
     {
-      "key": "apiukuapi88com",
-      "name": "U酷秒播",
+      "key": "jszyapicom",
+      "name": "极速秒播",
       "type": 1,
-      "api": "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "wwwhuyaapicom",
-      "name": "虎牙秒播",
-      "type": 1,
-      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "apiwujinapinet",
-      "name": "无尽秒播",
-      "type": 1,
-      "api": "https://api.wujinapi.net/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "wwwhongniuzy2com2",
-      "name": "红牛秒播",
-      "type": 1,
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "sdzyapicom",
-      "name": "闪电秒播",
-      "type": 1,
-      "api": "http://sdzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "caijikuaichezyor",
-      "name": "快车秒播",
-      "type": 1,
-      "api": "http://caiji.kuaichezy.org/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "taopianapicom2",
-      "name": "淘片秒播",
-      "type": 1,
-      "api": "https://taopianapi.com/cjapi/mc10/vod/json.html",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "apiguangsuapicom",
-      "name": "光速秒播",
-      "type": 1,
-      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "360zyzzcom",
-      "name": "360秒播",
-      "type": 1,
-      "api": "http://360zyzz.com/api.php/provide/vod",
+      "api": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -196,42 +124,6 @@
       "filterable": 0
     },
     {
-      "key": "apiyyzytvvip",
-      "name": "优质秒播",
-      "type": 1,
-      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "jszyapicom",
-      "name": "极速秒播",
-      "type": 1,
-      "api": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "bfzy1tv",
-      "name": "暴风秒播",
-      "type": 1,
-      "api": "http://bfzy1.tv/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "subocaijicom",
-      "name": "速播秒播",
-      "type": 1,
-      "api": "http://subocaiji.com/api.php/provide/vod/from/subm3u8",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
       "key": "apixinlangapicom",
       "name": "新浪秒播",
       "type": 1,
@@ -241,10 +133,10 @@
       "filterable": 0
     },
     {
-      "key": "cjlziapicom",
-      "name": "量子秒播",
+      "key": "wwwhongniuzy2com2",
+      "name": "红牛秒播",
       "type": 1,
-      "api": "http://cj.lziapi.com/api.php/provide/vod/from/lzm3u8",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -259,10 +151,118 @@
       "filterable": 0
     },
     {
+      "key": "apiguangsuapicom",
+      "name": "光速秒播",
+      "type": 1,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "wwwhuyaapicom",
+      "name": "虎牙秒播",
+      "type": 1,
+      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "360zyzzcom",
+      "name": "360秒播",
+      "type": 1,
+      "api": "http://360zyzz.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "sdzyapicom",
+      "name": "闪电秒播",
+      "type": 1,
+      "api": "http://sdzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "apiwujinapinet",
+      "name": "无尽秒播",
+      "type": 1,
+      "api": "https://api.wujinapi.net/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "bfzy1tv",
+      "name": "暴风秒播",
+      "type": 1,
+      "api": "http://bfzy1.tv/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "taopianapicom2",
+      "name": "淘片秒播",
+      "type": 1,
+      "api": "https://taopianapi.com/cjapi/mc10/vod/json.html",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "apiukuapi88com",
+      "name": "U酷秒播",
+      "type": 1,
+      "api": "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "caijikuaichezyor",
+      "name": "快车秒播",
+      "type": 1,
+      "api": "http://caiji.kuaichezy.org/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "subocaijicom",
+      "name": "速播秒播",
+      "type": 1,
+      "api": "http://subocaiji.com/api.php/provide/vod/from/subm3u8",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
       "key": "caijimaotaizycc",
       "name": "茅台秒播",
       "type": 1,
       "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cjlziapicom",
+      "name": "量子秒播",
+      "type": 1,
+      "api": "http://cj.lziapi.com/api.php/provide/vod/from/lzm3u8",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "apiyyzytvvip",
+      "name": "优质秒播",
+      "type": 1,
+      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -284,72 +284,72 @@
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
+      "name": "Meganoticias Ahora",
+      "type": 0,
+      "url": "http://15.204.196.147:22880/MEGANOTICIA-MEGAMEDIA-EE.UU-PROVEEDOR/video.m3u8",
+      "playerType": 1,
+      "epg": "https://epg.pw/xmltv/epg_CN.xml"
+    },
+    {
+      "name": "IPTV-API · 自动测速",
+      "type": 0,
+      "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
+      "playerType": 1,
+      "epg": "https://epg.pw/xmltv/epg_CN.xml"
+    },
+    {
+      "name": "CBS News Baltimore",
+      "type": 0,
+      "url": "https://lineup.cbsivideo.com/playout/8877a7d5-b094-4ac8-bc72-75a5fed68e5b/index.m3u8",
+      "playerType": 1,
+      "epg": "https://epg.pw/xmltv/epg_CN.xml"
+    },
+    {
       "name": "Hallmark Movies & More",
       "type": 0,
-      "url": "https://live-content.xumo.com/2777/content/XM0YK9QM8B4CP9/27389825/master.m3u8",
+      "url": "https://live-content.xumo.com/2777/content/XM0GO2DP20FHCY/28619359/master.m3u8",
       "playerType": 1,
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "IPTV-ORG · 中国",
+      "name": "都市剧场",
       "type": 0,
-      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "url": "https://satellitepull.cnr.cn/live/wxcqxwgb/playlist.m3u8",
       "playerType": 1,
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "TVBS-Asia",
+      "name": "WSOC Charlotte",
       "type": 0,
-      "url": "http://38.64.72.148/hls/modn/list/4005/chunklist0.m3u8",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991691/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99991691&ads._fw_ifa_type=&ads._fw_did=34267609-c287-48ca-a395-58355abfc916&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=CoxWSOC&ads.csid=xumo_web_CoxWSOC_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_rating=&ads.xumo_contentId=3453&ads.xumo_contentName=CoxWSOC&ads.xumo_providerId=3453&ads.xumo_providerName=CoxWSOC&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99991691&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
       "playerType": 1,
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "台视新闻台",
+      "name": "CBC News",
       "type": 0,
-      "url": "http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991276/hls/master.m3u8?ads.xumo_channelId=99991276&ads._fw_ifa_type=&ads._fw_did=7f35b11c-392e-4c98-9141-80fa78da6280&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=CBCNewsEnglish&ads.csid=xumo_web_CBCNewsEnglish_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_rating=&ads.xumo_contentId=207&ads.xumo_contentName=CBCNewsEnglish&ads.xumo_providerId=207&ads.xumo_providerName=CBCNewsEnglish&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99991276&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
       "playerType": 1,
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "TVBS-Asia",
+      "name": "WHIO Dayton",
       "type": 0,
-      "url": "http://38.64.72.148/hls/modn/list/4005/playlist.m3u8",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/9995109/hls/playlist.m3u8?ads.xumo_channelId=9995109&ads._fw_ifa_type=&ads._fw_did=72887d20-38ad-435f-8382-4831c086764e&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=CoxWHIO&ads.csid=xumo_web_CoxWHIO_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads.xumo_contentId=3449&ads.xumo_contentName=CoxWHIO&ads.xumo_providerId=3449&ads.xumo_providerName=CoxWHIO&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=9995109&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
       "playerType": 1,
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "France 24 Spanish",
+      "name": "KIRO Seattle",
       "type": 0,
-      "url": "https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/9995112/hls/playlist.m3u8?ads.xumo_channelId=9995112&ads._fw_ifa_type=&ads._fw_did=e62129d6-a37b-4772-bded-68b0c88642bf&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=CoxKIRO&ads.csid=xumo_web_CoxKIRO_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads.xumo_contentId=3444&ads.xumo_contentName=CoxKIRO&ads.xumo_providerId=3444&ads.xumo_providerName=CoxKIRO&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=9995112&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
       "playerType": 1,
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "TGCom24",
+      "name": "AccuWeather NOW",
       "type": 0,
-      "url": "https://d3k8wzt41aflvx.cloudfront.net/TGCOM24/Live.m3u8",
-      "playerType": 1,
-      "epg": "https://epg.pw/xmltv/epg_CN.xml"
-    },
-    {
-      "name": "湖南卫视",
-      "type": 0,
-      "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8",
-      "playerType": 1,
-      "epg": "https://epg.pw/xmltv/epg_CN.xml"
-    },
-    {
-      "name": "Black News Channel",
-      "type": 0,
-      "url": "https://blacknewschannel-xumo-us.amagi.tv/playlist.m3u8",
-      "playerType": 1,
-      "epg": "https://epg.pw/xmltv/epg_CN.xml"
-    },
-    {
-      "name": "MovieSphere UK",
-      "type": 0,
-      "url": "https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991649/hls/playlist.m3u8?ads.xumo_channelId=99991649&ads._fw_ifa_type=&ads._fw_did=265ff9c9-7e38-4da1-aaae-ff5582621add&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=AccuWeather&ads.csid=xumo_web_AccuWeather_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_rating=&ads.xumo_contentId=2729&ads.xumo_contentName=AccuWeather&ads.xumo_providerId=2729&ads.xumo_providerName=AccuWeather&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99991649&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
       "playerType": 1,
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     }
