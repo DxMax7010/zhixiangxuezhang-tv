@@ -39,11 +39,11 @@ TIMEOUT = 8
 WORKERS = 16
 MAX_VOD = 40
 MAX_LIVE = 12
-DEFAULT_PROXY = "https://ghfast.top/"
+DEFAULT_PROXY = "https://gh-proxy.com/"
 
 VOD_OK_MARKERS = ('"list"', '"code":1', '"code": 1', "<list", "vod_id", "<video>")
-PROXY_PREFIXES = ("https://ghfast.top/", "https://gh-proxy.com/",
-                  "https://ghproxy.net/", "https://mirror.ghproxy.com/")
+PROXY_PREFIXES = ("https://gh-proxy.com/", "https://ghproxy.net/",
+                  "https://ghfast.top/", "https://mirror.ghproxy.com/")
 
 RAW_RE = re.compile(r"^https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.+)$")
 
@@ -427,6 +427,11 @@ def build_tvbox(sources, lives, updated_at):
         "lives": live_items,
         "parses": [],
         "flags": [],
+        # 老版 TVBox(如 takagen99/Box v1.0.0-alpha)的 parseJson 会无条件遍历
+        # ads / ijk，字段缺失会空指针报"解析配置失败"。补空数组兼容老版客户端；
+        # 新版 App 会忽略这两个字段，无副作用。
+        "ads": [],
+        "ijk": [],
     }
 
 
@@ -513,7 +518,7 @@ def main():
     conf = load_json(os.path.join(SRC_DIR, "upstreams.json"), {})
     custom = load_json(os.path.join(SRC_DIR, "custom.json"), {})
     subs = load_json(os.path.join(SRC_DIR, "subscriptions.json"), {})
-    prefixes = conf.get("live_mirrors") or ["https://ghfast.top/"]
+    prefixes = conf.get("live_mirrors") or ["https://gh-proxy.com/"]
 
     log("[1/4] 拉取上游")
     vod_pool, live_pool, errors = collect(conf, prefixes)
