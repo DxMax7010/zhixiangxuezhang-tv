@@ -1,14 +1,8 @@
 {
   "name": "我的影视源 · 实测可搜索子集",
   "version": 2,
-  "updated_at": "2026-12-17T14:39:28+08:00",
+  "updated_at": "2026-12-17T15:02:14+08:00",
   "sources": [
-    {
-      "name": "火狐采集",
-      "url": "https://hhzyapi.com/api.php/provide/vod",
-      "detail": "https://hhzyapi.com",
-      "isAdult": false
-    },
     {
       "name": "红牛资源",
       "url": "https://www.hongniuzy2.com/api.php/provide/vod",
@@ -28,15 +22,15 @@
       "isAdult": false
     },
     {
-      "name": "金鹰秒播",
-      "url": "https://jyzyapi.com/provide/vod",
-      "detail": "https://jyzyapi.com",
+      "name": "火狐采集",
+      "url": "https://hhzyapi.com/api.php/provide/vod",
+      "detail": "https://hhzyapi.com",
       "isAdult": false
     },
     {
-      "name": "虎牙秒播",
-      "url": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
-      "detail": "https://www.huyaapi.com",
+      "name": "金鹰秒播",
+      "url": "https://jyzyapi.com/provide/vod",
+      "detail": "https://jyzyapi.com",
       "isAdult": false
     },
     {
@@ -46,15 +40,27 @@
       "isAdult": false
     },
     {
-      "name": "光速秒播",
-      "url": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
-      "detail": "https://api.guangsuapi.com",
+      "name": "虎牙秒播",
+      "url": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "detail": "https://www.huyaapi.com",
       "isAdult": false
     },
     {
-      "name": "火狐秒播",
-      "url": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8",
-      "detail": "https://hhzyapi.com",
+      "name": "红牛秒播",
+      "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
+      "detail": "https://www.hongniuzy2.com",
+      "isAdult": false
+    },
+    {
+      "name": "淘片秒播",
+      "url": "https://taopianapi.com/cjapi/mc10/vod/json.html",
+      "detail": "https://taopianapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "光速秒播",
+      "url": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
+      "detail": "https://api.guangsuapi.com",
       "isAdult": false
     },
     {
@@ -64,9 +70,15 @@
       "isAdult": false
     },
     {
-      "name": "红牛秒播",
-      "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
-      "detail": "https://www.hongniuzy2.com",
+      "name": "火狐秒播",
+      "url": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8",
+      "detail": "https://hhzyapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "优质秒播",
+      "url": "https://api.yyzy-tv.vip/inc/apijson.php",
+      "detail": "https://api.yyzy-tv.vip",
       "isAdult": false
     },
     {
@@ -88,21 +100,9 @@
       "isAdult": false
     },
     {
-      "name": "淘片秒播",
-      "url": "https://taopianapi.com/cjapi/mc10/vod/json.html",
-      "detail": "https://taopianapi.com",
-      "isAdult": false
-    },
-    {
       "name": "非凡秒播",
       "url": "http://ffzy5.tv/api.php/provide/vod/from/ffm3u8",
       "detail": "http://ffzy5.tv",
-      "isAdult": false
-    },
-    {
-      "name": "优质秒播",
-      "url": "https://api.yyzy-tv.vip/inc/apijson.php",
-      "detail": "https://api.yyzy-tv.vip",
       "isAdult": false
     }
   ],
@@ -118,53 +118,53 @@
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "IPTV-API · 自动测速",
-      "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
-      "epg": "https://epg.pw/xmltv/epg_CN.xml"
-    },
-    {
       "name": "Hallmark Movies & More",
       "url": "https://live-content.xumo.com/2777/content/XM0YK9QM8B4CP9/27389825/master.m3u8",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "Meganoticias Ahora",
-      "url": "http://15.204.196.147:22880/MEGANOTICIA-MEGAMEDIA-EE.UU-PROVEEDOR/video.m3u8",
+      "name": "IPTV-ORG · 中国",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "CCTV8",
-      "url": "http://69.30.245.50/live/cctv8.m3u8",
+      "name": "TVBS-Asia",
+      "url": "http://38.64.72.148/hls/modn/list/4005/chunklist0.m3u8",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "CCTV3",
-      "url": "http://173.208.212.130:8181/720p/cctv3.m3u8",
+      "name": "台视新闻台",
+      "url": "http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "CCTV4",
-      "url": "http://74.91.26.218:82/live/cctv4hd.m3u8",
+      "name": "TVBS-Asia",
+      "url": "http://38.64.72.148/hls/modn/list/4005/playlist.m3u8",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "CCTV6",
-      "url": "http://69.30.245.50/live/cctv6.m3u8",
+      "name": "France 24 Spanish",
+      "url": "https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "CCTV10",
-      "url": "http://69.30.245.50/live/cctv10.m3u8",
+      "name": "TGCom24",
+      "url": "https://d3k8wzt41aflvx.cloudfront.net/TGCOM24/Live.m3u8",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "东方卫视",
-      "url": "http://107.150.60.122/live/dfwshd.m3u8",
+      "name": "湖南卫视",
+      "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "河南卫视",
-      "url": "http://107.150.60.122/live/hawshd.m3u8",
+      "name": "Black News Channel",
+      "url": "https://blacknewschannel-xumo-us.amagi.tv/playlist.m3u8",
+      "epg": "https://epg.pw/xmltv/epg_CN.xml"
+    },
+    {
+      "name": "MovieSphere UK",
+      "url": "https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     }
   ]
