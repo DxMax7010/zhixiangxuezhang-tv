@@ -211,6 +211,89 @@ def parse_plain(text):
     return vod
 
 
+def parse_live_text(text, name="", epg=""):
+    """把一份 m3u / txt 直播文本解析成直播源列表（单条地址也支持）"""
+    live = []
+    stripped = text.strip()
+    if stripped.startswith(("http://", "https://")) and "\n" not in stripped:
+        live.append({"name": clean_name(name) or origin_of(stripped),
+                     "url": stripped, "epg": epg})
+        return live
+    cur_name = ""
+    for line in stripped.splitlines():
+        line = line.strip()
+        if line.startswith("#EXTINF:"):
+            cur_name = line.split(",", 1)[-1].strip()
+        elif line and not line.startswith("#"):
+            url = line.split()[0]
+            if normalize_api(url):
+                live.append({"name": clean_name(cur_name) or clean_name(name) or origin_of(url),
+                             "url": url, "epg": epg})
+                cur_name = ""
+    return live
+
+
+def auto_parse_subscription(text, url, name=""):
+    """自动识别订阅内容格式：LibreTV-SourceList / TVBox 配置 / 纯文本 / m3u。
+    返回 (vod_list, live_list, fmt_desc)。对应客户端『粘贴地址即订阅』的体验。"""
+    t = text.lstrip("\ufeff").strip()
+    # 1) 直播列表：m3u / txt
+    if "#EXTM3U" in t or "#EXTINF" in t:
+        return [], parse_live_text(t, name), "m3u"
+    # 2) JSON 类：TVBox(sites/lives) 或 LibreTV(sources/liveSources)
+    if t.startswith(("{", "[")):
+        try:
+            data = load_json_lenient(t)
+        except Exception:  # noqa: BLE001
+            data = None
+        if isinstance(data, dict):
+            if "sources" in data or "liveSources" in data:
+                v, l = parse_libretv(t)
+                return v, l, "libretv"
+            if "sites" in data or "lives" in data:
+                return parse_tvbox(t), [], "tvbox"
+        elif isinstance(data, list):
+            # 裸数组视为点播源
+            v, l = parse_libretv(t)
+            return v, l, "libretv"
+    # 3) 兜底：一行一个接口的纯文本
+    return parse_plain(t), [], "plain"
+
+
+def collect_subscriptions(subs_conf, prefixes):
+    """拉取『订阅清单』里的每条地址，自动识别格式并聚合。
+    与 collect(采集上游) 并列，最终一起进入去重/测活池。"""
+    vod_pool, live_pool, errors = [], [], []
+    entries = [e for e in (subs_conf.get("subscriptions") or [])
+               if e.get("enabled", True) and e.get("url")]
+    for e in entries:
+        name, url = clean_name(e.get("name")), normalize_api(e.get("url", ""))
+        epg = e.get("epg", "")
+        if not url:
+            continue
+        used, text, ms, err = fetch_upstream(url, prefixes)
+        if err or not text.strip():
+            errors.append("订阅[%s]拉取失败: %s" % (name or url[:40], err or "空内容"))
+            log("  ! 订阅不可用: %s (%s)" % (name or url[:40], err))
+            continue
+        try:
+            v, l, fmt = auto_parse_subscription(text, url, name)
+        except Exception as ex:  # noqa: BLE001
+            errors.append("订阅[%s]解析失败: %s" % (name or url[:40], ex))
+            log("  ! 订阅解析失败: %s (%s)" % (name or url[:40], ex))
+            continue
+        for item in v:
+            item["origin"] = name or "订阅"
+        for item in l:
+            item["origin"] = name or "订阅"
+            if not item.get("epg") and epg:
+                item["epg"] = epg
+        vod_pool.extend(v)
+        live_pool.extend(l)
+        log("  + 订阅[%s] %s: 点播 %d / 直播 %d" % (name or url[:40], fmt, len(v), len(l)))
+    return vod_pool, live_pool, errors
+
+
 # ---------------------------------------------------------------- 测活
 
 def probe_search(url, keyword="庆余年"):
@@ -427,10 +510,19 @@ def main():
 
     conf = load_json(os.path.join(SRC_DIR, "upstreams.json"), {})
     custom = load_json(os.path.join(SRC_DIR, "custom.json"), {})
+    subs = load_json(os.path.join(SRC_DIR, "subscriptions.json"), {})
     prefixes = conf.get("live_mirrors") or ["https://ghfast.top/"]
 
     log("[1/4] 拉取上游")
     vod_pool, live_pool, errors = collect(conf, prefixes)
+
+    # 订阅清单：与采集上游并列拉取，自动识别格式后并入同一去重/测活池
+    if subs.get("subscriptions"):
+        log("[1/4] 拉取订阅清单（%d 条）" % len(subs["subscriptions"]))
+        sv, sl, se = collect_subscriptions(subs, prefixes)
+        vod_pool += sv
+        live_pool += sl
+        errors += se
 
     custom_vod = [{"name": clean_name(x.get("name")), "url": normalize_api(x.get("url", "")),
                    "origin": "自建", "keep": bool(x.get("keep", True)),

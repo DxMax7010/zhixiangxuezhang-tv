@@ -1,0 +1,22 @@
+{
+  "_comment": "订阅清单 = 客户端『数据源订阅』的库侧版本。往 subscriptions 数组里粘贴任意订阅地址即可，格式自动识别（LibreTV-SourceList / TVBox 配置 sites+lives / 纯文本一行一个接口 / m3u 直播）。enabled=false 临时停用；删除条目即从聚合结果移除。每天 04:00 随主库自动重新拉取、测活、去重，并聚合进 dist/tvbox.json。电视端 TVBox 只需订阅这一个 tvbox.json 地址。",
+  "version": 1,
+  "subscriptions": [
+    {
+      "name": "Trimmy7 影视仓",
+      "url": "https://raw.githubusercontent.com/Trimmy7/tv-config/main/vod.json",
+      "enabled": true
+    },
+    {
+      "name": "Trimmy7 镜像仓",
+      "url": "https://raw.githubusercontent.com/tl566/Trimmy7-tv-config/main/vod.json",
+      "enabled": true
+    },
+    {
+      "name": "精选直播",
+      "url": "https://raw.githubusercontent.com/Trimmy7/tv-config/main/live_plus.m3u",
+      "epg": "https://epg.pw/xmltv/epg_CN.xml",
+      "enabled": true
+    }
+  ]
+}
