@@ -1,25 +1,25 @@
 {
   "name": "我的影视源 · TVBox",
   "version": 1,
-  "updated_at": "2026-12-22T09:56:02+08:00",
+  "updated_at": "2026-12-23T08:04:54+08:00",
   "spider": "",
   "wallpaper": "",
   "logo": "",
   "sites": [
     {
-      "key": "wwwhongniuzy2com",
-      "name": "红牛资源",
+      "key": "apiwujinapicom",
+      "name": "无尽资源",
       "type": 1,
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "api": "https://api.wujinapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
     },
     {
-      "key": "apiwujinapicom",
-      "name": "无尽资源",
+      "key": "wwwhongniuzy2com",
+      "name": "红牛资源",
       "type": 1,
-      "api": "https://api.wujinapi.com/api.php/provide/vod",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -88,19 +88,28 @@
       "filterable": 0
     },
     {
-      "key": "apiguangsuapicom",
-      "name": "光速秒播",
+      "key": "jyzyapicom",
+      "name": "金鹰秒播",
       "type": 1,
-      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
+      "api": "https://jyzyapi.com/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
     },
     {
-      "key": "jyzyapicom",
-      "name": "金鹰秒播",
+      "key": "ffzy5tv",
+      "name": "非凡秒播",
       "type": 1,
-      "api": "https://jyzyapi.com/provide/vod",
+      "api": "http://ffzy5.tv/api.php/provide/vod/from/ffm3u8",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "apiguangsuapicom",
+      "name": "光速秒播",
+      "type": 1,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -115,19 +124,19 @@
       "filterable": 0
     },
     {
-      "key": "apiukuapi88com",
-      "name": "U酷秒播",
+      "key": "suoniapicom",
+      "name": "索尼秒播",
       "type": 1,
-      "api": "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8",
+      "api": "https://suoniapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
     },
     {
-      "key": "suoniapicom",
-      "name": "索尼秒播",
+      "key": "apiukuapi88com",
+      "name": "U酷秒播",
       "type": 1,
-      "api": "https://suoniapi.com/api.php/provide/vod",
+      "api": "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -142,55 +151,10 @@
       "filterable": 0
     },
     {
-      "key": "caijikuaichezyor",
-      "name": "快车秒播",
-      "type": 1,
-      "api": "http://caiji.kuaichezy.org/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "apiwujinapinet",
-      "name": "无尽秒播",
-      "type": 1,
-      "api": "https://api.wujinapi.net/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "sdzyapicom",
-      "name": "闪电秒播",
-      "type": 1,
-      "api": "http://sdzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
       "key": "wwwhongniuzy2com2",
       "name": "红牛秒播",
       "type": 1,
       "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "apixinlangapicom",
-      "name": "新浪秒播",
-      "type": 1,
-      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "360zyzzcom",
-      "name": "360秒播",
-      "type": 1,
-      "api": "http://360zyzz.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -205,19 +169,46 @@
       "filterable": 0
     },
     {
-      "key": "apiyyzytvvip",
-      "name": "优质秒播",
+      "key": "sdzyapicom",
+      "name": "闪电秒播",
       "type": 1,
-      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
+      "api": "http://sdzyapi.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
     },
     {
-      "key": "hhzyapicom2",
-      "name": "火狐秒播",
+      "key": "apiwujinapinet",
+      "name": "无尽秒播",
       "type": 1,
-      "api": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8",
+      "api": "https://api.wujinapi.net/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "apixinlangapicom",
+      "name": "新浪秒播",
+      "type": 1,
+      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "caijikuaichezyor",
+      "name": "快车秒播",
+      "type": 1,
+      "api": "http://caiji.kuaichezy.org/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "360zyzzcom",
+      "name": "360秒播",
+      "type": 1,
+      "api": "http://360zyzz.com/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -241,10 +232,19 @@
       "filterable": 0
     },
     {
-      "key": "ffzy5tv",
-      "name": "非凡秒播",
+      "key": "hhzyapicom2",
+      "name": "火狐秒播",
       "type": 1,
-      "api": "http://ffzy5.tv/api.php/provide/vod/from/ffm3u8",
+      "api": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "apiyyzytvvip",
+      "name": "优质秒播",
+      "type": 1,
+      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -284,9 +284,9 @@
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "Hallmark Movies & More",
+      "name": "东森超视",
       "type": 0,
-      "url": "https://live-content.xumo.com/2777/content/XM0U5DBXXIBTD5/27389771/master.m3u8",
+      "url": "http://38.64.72.148:80/hls/modn/list/2013/chunklist1.m3u8",
       "playerType": 1,
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
@@ -298,13 +298,6 @@
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "TVBS-Asia",
-      "type": 0,
-      "url": "http://38.64.72.148/hls/modn/list/4005/chunklist0.m3u8",
-      "playerType": 1,
-      "epg": "https://epg.pw/xmltv/epg_CN.xml"
-    },
-    {
       "name": "台视新闻台",
       "type": 0,
       "url": "http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8",
@@ -312,9 +305,16 @@
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "东森超视",
+      "name": "TVBS-Asia",
       "type": 0,
-      "url": "http://38.64.72.148:80/hls/modn/list/2013/chunklist1.m3u8",
+      "url": "http://38.64.72.148/hls/modn/list/4005/chunklist0.m3u8",
+      "playerType": 1,
+      "epg": "https://epg.pw/xmltv/epg_CN.xml"
+    },
+    {
+      "name": "Hallmark Movies & More",
+      "type": 0,
+      "url": "https://live-content.xumo.com/2777/content/XM0S9NPN4SA0J4/29644422/master.m3u8",
       "playerType": 1,
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
@@ -326,13 +326,6 @@
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "fanmingming · IPv6",
-      "type": 0,
-      "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
-      "playerType": 1,
-      "epg": "https://epg.pw/xmltv/epg_CN.xml"
-    },
-    {
       "name": "TGCom24",
       "type": 0,
       "url": "https://d3k8wzt41aflvx.cloudfront.net/TGCOM24/Live.m3u8",
@@ -340,9 +333,16 @@
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "湖南卫视",
+      "name": "fanmingming · IPv6",
       "type": 0,
-      "url": "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8",
+      "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
+      "playerType": 1,
+      "epg": "https://epg.pw/xmltv/epg_CN.xml"
+    },
+    {
+      "name": "Al Jazeera",
+      "type": 0,
+      "url": "https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8",
       "playerType": 1,
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
