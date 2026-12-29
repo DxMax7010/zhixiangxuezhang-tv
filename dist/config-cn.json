@@ -1,18 +1,12 @@
 {
   "name": "我的影视源 · 实测可搜索子集",
   "version": 2,
-  "updated_at": "2026-12-28T07:23:54+08:00",
+  "updated_at": "2026-12-29T10:42:32+08:00",
   "sources": [
     {
       "name": "红牛资源",
       "url": "https://www.hongniuzy2.com/api.php/provide/vod",
       "detail": "https://www.hongniuzy2.com",
-      "isAdult": false
-    },
-    {
-      "name": "火狐采集",
-      "url": "https://hhzyapi.com/api.php/provide/vod",
-      "detail": "https://hhzyapi.com",
       "isAdult": false
     },
     {
@@ -22,9 +16,39 @@
       "isAdult": false
     },
     {
+      "name": "火狐采集",
+      "url": "https://hhzyapi.com/api.php/provide/vod",
+      "detail": "https://hhzyapi.com",
+      "isAdult": false
+    },
+    {
       "name": "淘片资源",
       "url": "https://taopianapi.com/cjapi/mc/vod/json.html",
       "detail": "https://taopianapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "极速秒播",
+      "url": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8",
+      "detail": "https://jszyapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "新浪秒播",
+      "url": "http://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8",
+      "detail": "http://api.xinlangapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "红牛秒播",
+      "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
+      "detail": "https://www.hongniuzy2.com",
+      "isAdult": false
+    },
+    {
+      "name": "非凡秒播",
+      "url": "http://ffzy5.tv/api.php/provide/vod/from/ffm3u8",
+      "detail": "http://ffzy5.tv",
       "isAdult": false
     },
     {
@@ -40,27 +64,15 @@
       "isAdult": false
     },
     {
-      "name": "极速秒播",
-      "url": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8",
-      "detail": "https://jszyapi.com",
-      "isAdult": false
-    },
-    {
-      "name": "360秒播",
-      "url": "http://360zyzz.com/api.php/provide/vod",
-      "detail": "http://360zyzz.com",
-      "isAdult": false
-    },
-    {
       "name": "光速秒播",
       "url": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
       "detail": "https://api.guangsuapi.com",
       "isAdult": false
     },
     {
-      "name": "红牛秒播",
-      "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
-      "detail": "https://www.hongniuzy2.com",
+      "name": "360秒播",
+      "url": "http://360zyzz.com/api.php/provide/vod",
+      "detail": "http://360zyzz.com",
       "isAdult": false
     },
     {
@@ -82,27 +94,15 @@
       "isAdult": false
     },
     {
-      "name": "新浪秒播",
-      "url": "http://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8",
-      "detail": "http://api.xinlangapi.com",
-      "isAdult": false
-    },
-    {
-      "name": "非凡秒播",
-      "url": "http://ffzy5.tv/api.php/provide/vod/from/ffm3u8",
-      "detail": "http://ffzy5.tv",
+      "name": "速播秒播",
+      "url": "http://subocaiji.com/api.php/provide/vod/from/subm3u8",
+      "detail": "http://subocaiji.com",
       "isAdult": false
     },
     {
       "name": "优质秒播",
       "url": "https://api.yyzy-tv.vip/inc/apijson.php",
       "detail": "https://api.yyzy-tv.vip",
-      "isAdult": false
-    },
-    {
-      "name": "速播秒播",
-      "url": "http://subocaiji.com/api.php/provide/vod/from/subm3u8",
-      "detail": "http://subocaiji.com",
       "isAdult": false
     }
   ],
@@ -118,53 +118,53 @@
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
+      "name": "Hallmark Movies & More",
+      "url": "https://live-content.xumo.com/2777/content/XM0LLFY9HEZLY3/28619606/master.m3u8",
+      "epg": "https://epg.pw/xmltv/epg_CN.xml"
+    },
+    {
+      "name": "IPTV-API · 自动测速",
+      "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
+      "epg": "https://epg.pw/xmltv/epg_CN.xml"
+    },
+    {
       "name": "CBS News Baltimore",
       "url": "https://lineup.cbsivideo.com/playout/8877a7d5-b094-4ac8-bc72-75a5fed68e5b/index.m3u8",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "Hallmark Movies & More",
-      "url": "https://live-content.xumo.com/2777/content/XM0DCJAIF3ITKG/25228767/master.m3u8",
-      "epg": "https://epg.pw/xmltv/epg_CN.xml"
-    },
-    {
-      "name": "WSOC Charlotte",
-      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991691/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99991691&ads._fw_ifa_type=&ads._fw_did=3b856446-8d50-46d9-9c42-c2fbbdadb689&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=CoxWSOC&ads.csid=xumo_web_CoxWSOC_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_rating=&ads.xumo_contentId=3453&ads.xumo_contentName=CoxWSOC&ads.xumo_providerId=3453&ads.xumo_providerName=CoxWSOC&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99991691&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
+      "name": "Times Now Navbharat",
+      "url": "https://yupprestreamliveus.akamaized.net/v1/vglive-sk-717514/main.m3u8",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
       "name": "NBC 4 New York News",
-      "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951163/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99951163&ads.xumo_streamId=99951163&ads.channelId=99951163&ads.asnw=169843&ads.afid=314830728&ads.sfid=17135549&ads.csid=xumo_web_NBCNNY_ssai_cro&ads._fw_coppa=0&ads.xumo_contentId=3816&ads.xumo_contentName=NBCNNY&ads.xumo_providerId=3816&ads.xumo_providerName=NBCNNY&ads.caid=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_did=acd1ed98-a7c8-4870-8a65-cd27db8eeda7&ads._fw_vcid2=512116:acd1ed98-a7c8-4870-8a65-cd27db8eeda7&ads._fw_app_bundle=&ads._fw_app_store_url=&ads._fw_deviceMake=&ads._fw_device_model=&ads._fw_deviceType=3-Connected_TV&ads.appVersion=1.0.0&ads._fw_ifa_type=&ads.appName=XumoPlay&ads._fw_content_category=&ads._fw_content_genre=&ads._fw_content_language=en&ads._fw_content_rating=",
+      "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951163/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99951163&ads.xumo_streamId=99951163&ads.channelId=99951163&ads.asnw=169843&ads.afid=314830728&ads.sfid=17135549&ads.csid=xumo_web_NBCNNY_ssai_cro&ads._fw_coppa=0&ads.xumo_contentId=3816&ads.xumo_contentName=NBCNNY&ads.xumo_providerId=3816&ads.xumo_providerName=NBCNNY&ads.caid=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_did=fb6c6cd3-62cd-4dcb-b9f2-dbb9c1524d20&ads._fw_vcid2=512116:fb6c6cd3-62cd-4dcb-b9f2-dbb9c1524d20&ads._fw_app_bundle=&ads._fw_app_store_url=&ads._fw_deviceMake=&ads._fw_device_model=&ads._fw_deviceType=3-Connected_TV&ads.appVersion=1.0.0&ads._fw_ifa_type=&ads.appName=XumoPlay&ads._fw_content_category=&ads._fw_content_genre=&ads._fw_content_language=en&ads._fw_content_rating=",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "CBC News",
-      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991276/hls/master.m3u8?ads.xumo_channelId=99991276&ads._fw_ifa_type=&ads._fw_did=e46923c7-9a77-4533-b63b-688c9a320be4&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=CBCNewsEnglish&ads.csid=xumo_web_CBCNewsEnglish_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_rating=&ads.xumo_contentId=207&ads.xumo_contentName=CBCNewsEnglish&ads.xumo_providerId=207&ads.xumo_providerName=CBCNewsEnglish&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99991276&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
-      "epg": "https://epg.pw/xmltv/epg_CN.xml"
-    },
-    {
-      "name": "WHIO Dayton",
-      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/9995109/hls/playlist.m3u8?ads.xumo_channelId=9995109&ads._fw_ifa_type=&ads._fw_did=5f8fd3cb-3ec6-484a-a02d-8562daa6ac59&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=CoxWHIO&ads.csid=xumo_web_CoxWHIO_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads.xumo_contentId=3449&ads.xumo_contentName=CoxWHIO&ads.xumo_providerId=3449&ads.xumo_providerName=CoxWHIO&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=9995109&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
+      "name": "Reuters 60",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951197/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951197&ads.xumo_streamId=99951197&ads.channelId=99951197&ads.channelName=ReutersNow&ads.caid=ReutersNow&ads.csid=xumo_web_ReutersNow_ssai&ads.genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_coppa=0&ads.xumo_contentId=3850&ads.xumo_contentName=ReutersNow&ads.xumo_providerId=3850&ads.xumo_providerName=ReutersNow&ads.asnw=&ads.xumo_channelName=ReutersNow&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=2da7f4ef-28b0-4146-b532-72f66e0fcf67&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
       "name": "CNN Headlines",
-      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951386/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951386&ads.xumo_streamId=99951386&ads.channelId=99951386&ads.channelName=WBDCNNHeadlines&ads.caid=WBDCNNHeadlines&ads.csid=xumo_web_WBDCNNHeadlines_ssai&ads.genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_coppa=0&ads.xumo_contentId=4193&ads.xumo_contentName=WBDCNNHeadlines&ads.xumo_providerId=4193&ads.xumo_providerName=WBDCNNHeadlines&ads.asnw=&ads.xumo_channelName=WBDCNNHeadlines&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=4adfe726-7fa7-4b9f-8a85-6f107650468a&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951386/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951386&ads.xumo_streamId=99951386&ads.channelId=99951386&ads.channelName=WBDCNNHeadlines&ads.caid=WBDCNNHeadlines&ads.csid=xumo_web_WBDCNNHeadlines_ssai&ads.genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_coppa=0&ads.xumo_contentId=4193&ads.xumo_contentName=WBDCNNHeadlines&ads.xumo_providerId=4193&ads.xumo_providerName=WBDCNNHeadlines&ads.asnw=&ads.xumo_channelName=WBDCNNHeadlines&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=20f2a45a-a1a3-457e-8d31-c77e03edad88&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "WPXI Pittsburgh",
-      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991689/hls/playlist.m3u8?ads.xumo_channelId=99991689&ads._fw_ifa_type=&ads._fw_did=225f0efb-921a-4595-a449-437b3232e3b1&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=CoxWPXI&ads.csid=xumo_web_CoxWPXI_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=News,N,DN,Weather,Local,LocalNews,News-Local&ads._fw_content_rating=&ads.xumo_contentId=3451&ads.xumo_contentName=CoxWPXI&ads.xumo_providerId=3451&ads.xumo_providerName=CoxWPXI&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99991689&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
+      "name": "Global News",
+      "url": "https://live.corusdigitaldev.com/groupd/live/49a91e7f-1023-430f-8d66-561055f3d0f7/live.isml/.m3u8",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "KIRO Seattle",
-      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/9995112/hls/playlist.m3u8?ads.xumo_channelId=9995112&ads._fw_ifa_type=&ads._fw_did=e0a85f62-f107-4acd-be0c-5146dbe80cb3&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=CoxKIRO&ads.csid=xumo_web_CoxKIRO_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=&ads._fw_content_rating=&ads.xumo_contentId=3444&ads.xumo_contentName=CoxKIRO&ads.xumo_providerId=3444&ads.xumo_providerName=CoxKIRO&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=9995112&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
+      "name": "CBC News",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991276/hls/master.m3u8?ads.xumo_channelId=99991276&ads._fw_ifa_type=&ads._fw_did=c421053b-65e4-4def-8c92-d0dd1a686b2e&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads.asnw=&ads.caid=CBCNewsEnglish&ads.csid=xumo_web_CBCNewsEnglish_ssai&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_coppa=0&ads.genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_genre=News,N,DN,Local,LocalNews,News-Local&ads._fw_content_rating=&ads.xumo_contentId=207&ads.xumo_contentName=CBCNewsEnglish&ads.xumo_providerId=207&ads.xumo_providerName=CBCNewsEnglish&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.channelId=99991276&ads.xumo_platform=web&ads.site_id=&ads.appName=xumo&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "NBC 4 Washington News",
-      "url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951181/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99951181&ads.xumo_streamId=99951181&ads.channelId=99951181&ads.asnw=169843&ads.afid=348208756&ads.sfid=17135549&ads.csid=xumo_web_NBCNWAS_ssai_cro&ads._fw_coppa=0&ads.xumo_contentId=3830&ads.xumo_contentName=NBCNWAS&ads.xumo_providerId=3830&ads.xumo_providerName=NBCNWAS&ads.caid=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_did=eb167a2f-940a-42e8-80da-66caa4e8b771&ads._fw_vcid2=512116:eb167a2f-940a-42e8-80da-66caa4e8b771&ads._fw_app_bundle=&ads._fw_app_store_url=&ads._fw_deviceMake=&ads._fw_device_model=&ads._fw_deviceType=3-Connected_TV&ads.appVersion=1.0.0&ads._fw_ifa_type=&ads.appName=XumoPlay&ads._fw_content_category=&ads._fw_content_genre=&ads._fw_content_language=en&ads._fw_content_rating=",
+      "name": "CNN Originals",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/10001/99951387/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951387&ads.xumo_streamId=99951387&ads.channelId=99951387&ads.channelName=WBDCNNOriginals&ads.caid=WBDCNNOriginals&ads.csid=xumo_web_WBDCNNOriginals_ssai&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=0&ads.xumo_contentId=4194&ads.xumo_contentName=WBDCNNOriginals&ads.xumo_providerId=4194&ads.xumo_providerName=WBDCNNOriginals&ads.asnw=&ads.xumo_channelName=WBDCNNOriginals&ads._fw_h_x_country=US&ads._fw_ifa_type=&ads._fw_did=3b4dcea2-e08a-47ea-88da-5f23095219f1&ads.amznappId=&ads.lat=&ads.lon=&ads.os=&ads.osv=&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_content_category=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_deviceMake=GitHubAction&ads._fw_device_model=PythonScript&ads.xumo_platform=web&ads.site_id=&ads.appVersion=1.0.0&ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads.appName=xumo",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     }
   ]
